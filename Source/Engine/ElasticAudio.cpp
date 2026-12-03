@@ -1,4 +1,5 @@
 #include "ElasticAudio.h"
+#include "../Model/PublishFile.h"
 #include "ElasticStretch.h"
 #include "ResamplingKernel.h"
 #include "../Model/Comp.h"
@@ -462,7 +463,7 @@ Result cachePcm(const File& output, double rate, int channels, Frame frames, Ass
         return Result::ok();
     if (auto r = makeSpace(dir, expectedBytes + 4096); r.failed())
         return r;
-    juce::TemporaryFile temp(output);
+    studio::StagingFile temp(output);
     auto stream = temp.getFile().createOutputStream();
     if (!stream || !stream->openedOk())
         return Result::fail("Cannot create the elastic cache audio.");

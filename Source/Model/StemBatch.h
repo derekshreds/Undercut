@@ -30,7 +30,7 @@ class StemBatch
             return juce::Result::fail("This project has no channels to export.");
         if (auto made = destination.getParentDirectory().createDirectory(); made.failed())
             return made;
-        staging = destination.getSiblingFile(".pending-stems-" + juce::Uuid().toString());
+        staging = freshChild(destination.getParentDirectory(), ".pending-stems-");
         if (auto made = staging.createDirectory(); made.failed())
             return made;
         auto info = std::make_unique<juce::DynamicObject>();

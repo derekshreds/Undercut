@@ -83,7 +83,7 @@ inline juce::Result write(const RenderReport& original, const juce::File& destin
     if (auto made = destination.getParentDirectory().createDirectory(); made.failed())
         return made;
 
-    TemporaryFile pending(destination);
+    StagingFile pending(destination);
     std::unique_ptr<OutputStream> stream(pending.getFile().createOutputStream());
     if (!stream)
         return Result::fail("Could not create the preview beside the source render.");

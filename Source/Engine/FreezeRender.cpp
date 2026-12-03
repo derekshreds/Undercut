@@ -214,7 +214,7 @@ Result write(const Session& s, const Plan& plan, RenderGraph& graph, TrackFreeze
         (Frame(mainDelay)+(Frame(made.outputs.size())+(separate?1:0))*keyDelay)*8 + reserveBytes;
     if (root.getBytesFreeOnVolume()<required)
         return Result::fail("Insufficient disk space for the frozen performance and instrument outputs.");
-    OwnedFolder staging{root.getChildFile("." + made.id + "-preparing-" + juce::Uuid().toString()), false};
+    OwnedFolder staging{freshChild(root, "." + made.id + "-preparing-"), false};
     if (auto r = staging.folder.createDirectory(); r.failed())
         return r;
     staging.owned = true;

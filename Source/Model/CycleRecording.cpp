@@ -32,7 +32,7 @@ Result collect(const Session &session, const File &raw, File &source, std::vecto
     if (source.existsAsFile() && raw.hasIdenticalContentTo(source))
         return Result::ok();
     source = dir.getNonexistentChildFile(raw.getFileNameWithoutExtension(), raw.getFileExtension());
-    TemporaryFile copy(source);
+    StagingFile copy(source);
     if (!raw.copyFileTo(copy.getFile()) || !publishNewFile(copy.getFile(), source))
         return Result::fail("Could not collect the raw loop recording in the project.");
     created.push_back(source);
@@ -64,7 +64,7 @@ Result printOriginal(const Session &session, const std::vector<Clip> &overlappin
     RenderGraph graph(raw, files, plugins, known, sampleRate, blockSize, true);
     if (graph.errors.isNotEmpty())
         return Result::fail(graph.errors);
-    TemporaryFile staged(destination);
+    StagingFile staged(destination);
     auto writer = openWav(staged.getFile(), sampleRate, 2, 32);
     if (!writer)
         return Result::fail("Cannot create the prior edit WAV.");

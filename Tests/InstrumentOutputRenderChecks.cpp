@@ -68,7 +68,7 @@ struct Fixture
             auto bundle=module.hasFileExtension("vst3")?module:module.getChildFile("Meridian.vst3");
             if(!bundle.exists())
             {
-                auto found=module.findChildFiles(File::findFilesAndDirectories,true,"Meridian.vst3");
+                auto found=module.findChildFiles(File::findDirectories,true,"Meridian.vst3");
                 require(found.size()==1,"Choose a directory containing the Meridian VST3");
                 bundle=found[0];
             }

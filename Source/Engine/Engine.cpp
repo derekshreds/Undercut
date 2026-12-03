@@ -2571,7 +2571,7 @@ juce::String writeExport(RenderGraph &graph, const juce::File &destination, bool
     for (const auto& entry : format.cues) headerBudget += 40 + entry.second.getNumBytesAsUTF8();
     if (range.getLength() + tailFrames > (0xffffffffLL - headerBudget) / bytesPerFrame)
         return "This render exceeds the 4 GB WAV file limit.";
-    juce::TemporaryFile pending(destination);
+    studio::StagingFile pending(destination);
     auto writer = openWav(pending.getFile(), format.rate, 2, format.bits,format.cues);
     if (!writer)
         return "Cannot create WAV in " + destination.getParentDirectory().getFullPathName();
@@ -2691,7 +2691,7 @@ struct MasterComparison
             return juce::Result::fail("Choose a new folder for the master comparison.");
         if (auto r = target.getParentDirectory().createDirectory(); r.failed())
             return r;
-        auto candidate = target.getSiblingFile(".pending-master-comparison-" + juce::Uuid().toString());
+        auto candidate = freshChild(target.getParentDirectory(), ".pending-master-comparison-");
         if (auto r = candidate.createDirectory(); r.failed())
             return r;
         destination = target;
@@ -2743,7 +2743,7 @@ juce::String Engine::exportDelivery(Session s, const juce::File& destination, bo
 {
     if (destination == juce::File{} || destination.exists() || destination.isSymbolicLink())
         return "Choose a new file for the delivery master.";
-    juce::TemporaryFile raw(destination, juce::TemporaryFile::useHiddenFile);
+    studio::StagingFile raw(destination);
     auto metadata = sectionPrint::waveCues(s, loop);
     s.renderBits = 32;
     if (auto issue = exportAudio(s, raw.getFile(), -1, loop); issue.isNotEmpty())
@@ -2760,7 +2760,7 @@ void Engine::exportDeliveryAsync(Session s, const juce::File& destination, bool 
         if (done) done("Choose a new file for the delivery master.", {});
         return;
     }
-    auto raw = std::make_shared<juce::TemporaryFile>(destination, juce::TemporaryFile::useHiddenFile);
+    auto raw = std::make_shared<studio::StagingFile>(destination);
     auto receipt = std::make_shared<masterDelivery::Receipt>();
     auto metadata = sectionPrint::waveCues(s, loop);
     s.renderBits = 32;
@@ -2783,7 +2783,7 @@ juce::String Engine::exportMasterVariants(Session s, const juce::File &destinati
     if (destination == File{} || destination.exists() || destination.isSymbolicLink())
         return "Choose a new folder for the master variants.";
     if (auto result = destination.getParentDirectory().createDirectory(); result.failed()) return result.getErrorMessage();
-    TemporaryFile raw(destination.getSiblingFile("Variant source.wav"), TemporaryFile::useHiddenFile);
+    StagingFile raw(destination.getSiblingFile("Variant source.wav"));
     const auto metadata = sectionPrint::waveCues(s, loop);
     s.renderBits = 32;
     if (auto issue = exportAudio(s, raw.getFile(), -1, loop); issue.isNotEmpty()) return issue;
@@ -2805,7 +2805,7 @@ void Engine::exportMasterVariantsAsync(Session s, const juce::File &destination,
         if (done) done(problem.getErrorMessage(), {});
         return;
     }
-    auto raw = std::make_shared<TemporaryFile>(destination.getSiblingFile("Variant source.wav"), TemporaryFile::useHiddenFile);
+    auto raw = std::make_shared<StagingFile>(destination.getSiblingFile("Variant source.wav"));
     auto receipt = std::make_shared<masterDelivery::BatchReceipt>();
     auto metadata = sectionPrint::waveCues(s, loop);
     s.renderBits = 32;
@@ -3203,7 +3203,7 @@ juce::String Engine::beginAudioCaptures(std::vector<AudioCaptureTarget> targets,
     }};
     const auto reserve = [&](const File& file)
     {
-        TemporaryFile reservation(file);
+        StagingFile reservation(file);
         if (reservation.getFile().create().failed() || !publishNewFile(reservation.getFile(), file)) return false;
         reserved.push_back(file);
         return true;

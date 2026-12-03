@@ -1,4 +1,5 @@
 #include "Studio.h"
+#include "../Model/PublishFile.h"
 #include "../Model/ProjectRecovery.h"
 
 namespace studio
@@ -131,7 +132,7 @@ void Studio::serviceRecovery()
     working.conductorView = arrangement.conductorVisible() ? 1 : 0;
     const auto baseline = state->baseline, previous = state->snapshot;
     const auto written = state->writtenDigest;
-    const auto temporary = std::make_shared<TemporaryFile>(previous.file, TemporaryFile::useHiddenFile);
+    const auto temporary = std::make_shared<StagingFile>(previous.file);
     const auto safe = SafePointer<Studio>(this);
     state->waiting = true;
     if (!Thread::launch([safe, state, baseline, previous, written, temporary, working = std::move(working)] {

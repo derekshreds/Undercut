@@ -98,7 +98,7 @@ Result printTake(const Session &raw, const File &target, int frames)
     RenderGraph graph(raw, fm, pm, known, rate, blockSize, true);
     if (graph.errors.isNotEmpty())
         return Result::fail(graph.errors);
-    TemporaryFile staged(target);
+    StagingFile staged(target);
     auto wav = openWav(staged.getFile(), rate, 2, 32);
     if (!wav)
         return Result::fail("Could not create " + target.getFileName());

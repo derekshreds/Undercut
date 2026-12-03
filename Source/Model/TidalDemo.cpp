@@ -187,7 +187,7 @@ Result writeTexture(const File &destination)
             audio.setSample(ch, i, float(x * fade * fade));
         }
     }
-    TemporaryFile staged(destination);
+    StagingFile staged(destination);
     std::unique_ptr<OutputStream> stream = staged.getFile().createOutputStream();
     if (!stream)
         return Result::fail("Could not create the glass recording.");
@@ -232,7 +232,7 @@ juce::Result makeTidalDemo(const juce::File &directory, Session &destination, bo
     auto artwork = directory.getChildFile(s.artwork);
     if (auto r = artwork.getParentDirectory().createDirectory(); r.failed())
         return r;
-    TemporaryFile art(artwork);
+    StagingFile art(artwork);
     if (!art.getFile().replaceWithData(StudioArtwork::GlassCurrent_jpg, StudioArtwork::GlassCurrent_jpgSize) ||
         !publishNewFile(art.getFile(), artwork))
         return Result::fail("Could not collect the Tidal edit artwork.");

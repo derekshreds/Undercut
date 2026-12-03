@@ -120,7 +120,7 @@ Result makePerformanceDemo(const File &directory, Session &destination,bool phra
     const auto art = directory.getChildFile(s.artwork);
     if (auto r = art.getParentDirectory().createDirectory(); r.failed())
         return r;
-    juce::TemporaryFile artFile(art);
+    studio::StagingFile artFile(art);
     if (!artFile.getFile().replaceWithData(StudioArtwork::GlassCurrent_jpg,
                                            StudioArtwork::GlassCurrent_jpgSize) ||
         !publishNewFile(artFile.getFile(), art))

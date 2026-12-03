@@ -74,7 +74,7 @@ Result writeWave(const File &file, const AudioBuffer<float> &signal)
 {
     if (file.exists())
         return Result::fail("A source already exists at " + file.getFullPathName());
-    TemporaryFile pending(file);
+    StagingFile pending(file);
     std::unique_ptr<OutputStream> stream = pending.getFile().createOutputStream();
     auto writer = WavAudioFormat().createWriterFor(
         stream, AudioFormatWriterOptions().withSampleRate(rate).withNumChannels(2).withBitsPerSample(24));

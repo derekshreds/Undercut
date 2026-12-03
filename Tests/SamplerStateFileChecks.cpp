@@ -306,7 +306,7 @@ void checkMeridianPresetRoundTrip(const juce::File &folder)
     auto path = folder.hasFileExtension("vst3") ? folder : folder.getChildFile("Meridian.vst3");
     if(!path.exists())
     {
-        const auto modules=folder.findChildFiles(File::findFilesAndDirectories,true,"Meridian.vst3");
+        const auto modules=folder.findChildFiles(File::findDirectories,true,"Meridian.vst3");
         expect(modules.size()==1,"Choose a build or install directory containing one external Meridian module");
         path=modules.getFirst();
     }

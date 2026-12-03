@@ -663,7 +663,7 @@ Brief cleanBrief(Brief b, const String &key)
 
 Result atomicJson(const File &path, const var &json)
 {
-    TemporaryFile tmp(path);
+    StagingFile tmp(path);
     if (!tmp.getFile().replaceWithText(JSON::toString(json,false,17), false, false, "\n") ||
         !tmp.overwriteTargetFileWithTemporary())
         return bad("Could not save " + path.getFileName() + " in the project.");
@@ -1520,7 +1520,7 @@ Result publishAudioReference(const File& project, const AudioReference& referenc
     if (auto path = projectMedia::resolvePath(project, reference.relativePath, file); path.failed()) return path;
     if (!file.exists())
     {
-        TemporaryFile pending(file, TemporaryFile::useHiddenFile);
+        StagingFile pending(file);
         if (!pending.getFile().replaceWithData(bytes.getData(), bytes.getSize()) ||
             (!publishNewFile(pending.getFile(), file) && !file.existsAsFile()))
             return bad("Could not collect the reviewed WAV in the project.");
@@ -1674,7 +1674,7 @@ Result collectImageReference(const File& project, const File& source, ImageRefer
         if (auto path = projectMedia::resolvePath(project, relative, file); path.failed()) return path;
         if (!file.exists())
         {
-            TemporaryFile pending(file);
+            StagingFile pending(file);
             if (!pending.getFile().replaceWithData(bytes.getData(), bytes.getSize()))
                 return bad("Could not write the collected image reference.");
             if (!publishNewFile(pending.getFile(), file) && !file.existsAsFile())
@@ -1820,7 +1820,7 @@ Result saveDraft(const File& project, const Brief& brief, Draft& output, const S
     set(doc, "created", draft.created.toISO8601(true));
     set(doc, "followsProjectTempo", draft.followsProjectTempo);
     set(doc, "brief", safeBrief);
-    TemporaryFile pending(draft.file, TemporaryFile::useHiddenFile);
+    StagingFile pending(draft.file);
     if (!pending.getFile().replaceWithText(JSON::toString(doc, false, 17), false, false, "\n") ||
         !publishNewFile(pending.getFile(), draft.file))
         return bad("Could not publish a new generation draft.");
@@ -1882,7 +1882,7 @@ Result publishDraftImage(const File& project, const ImageReference& image, const
     if (auto result = projectMedia::resolvePath(project, relative, file); result.failed()) return result;
     if (!file.exists())
     {
-        TemporaryFile pending(file, TemporaryFile::useHiddenFile);
+        StagingFile pending(file);
         if (!pending.getFile().replaceWithData(bytes.getData(), bytes.getSize()) ||
             (!publishNewFile(pending.getFile(), file) && !file.existsAsFile()))
             return bad("Could not collect the draft image: " + image.name);
@@ -1931,7 +1931,7 @@ Result exportDraft(const File& project, const File& savedDraft, const File& dest
     }
     const auto text = JSON::toString(package, false, 17);
     if (text.getNumBytesAsUTF8() > maxPortableDraftBytes) return bad("The portable draft exceeds its supported file size.");
-    TemporaryFile pending(destination, TemporaryFile::useHiddenFile);
+    StagingFile pending(destination);
     if (!pending.getFile().replaceWithText(text, false, false, "\n") ||
         !publishNewFile(pending.getFile(), destination)) return bad("Could not publish a new portable draft.");
     return Result::ok();
@@ -5168,7 +5168,7 @@ Result savePartFitDraft(const Session& session, const ReviewedInstrumentPart& re
     if (auto resolved = projectMedia::resolvePath(session.folder, relative, file); resolved.failed()) return resolved;
     if (auto made = file.getParentDirectory().createDirectory(); made.failed()) return made;
     if (auto resolved = projectMedia::resolvePath(session.folder, relative, file); resolved.failed()) return resolved;
-    TemporaryFile pending(file, TemporaryFile::useHiddenFile);
+    StagingFile pending(file);
     if (!pending.getFile().replaceWithText(JSON::toString(document, false, 17)) ||
         !identity.filesMatch() || !publishNewFile(pending.getFile(), file))
         return bad("Could not publish the fit draft. The take may have changed.");
@@ -5347,7 +5347,7 @@ bool takeDigest(const String& value) { return value.length() == 64 && value.cont
 
 Result transferDirectory(const File& parent, Scratch& pending)
 {
-    const auto folder = parent.getChildFile(".undercut-take-" + Uuid().toString());
+    const auto folder = freshChild(parent, ".undercut-take-");
     if (folder.exists() || folder.isSymbolicLink()) return bad("Could not reserve temporary space for the take.");
     if (auto result = folder.createDirectory(); result.failed()) return result;
     pending.folder = folder;
@@ -6193,7 +6193,7 @@ Result saveTakeComparison(const Session& session, const std::array<ComparedTake,
     if (auto r = projectMedia::resolvePath(session.folder, relative, bookmark.file); r.failed()) return r;
     if (auto r = bookmark.file.getParentDirectory().createDirectory(); r.failed()) return r;
     if (auto r = projectMedia::resolvePath(session.folder, relative, bookmark.file); r.failed()) return r;
-    TemporaryFile pending(bookmark.file, TemporaryFile::useHiddenFile);
+    StagingFile pending(bookmark.file);
     if (!pending.getFile().replaceWithText(JSON::toString(document, false, 17), false, false, "\n") ||
         !pair[0].filesMatch() || !pair[1].filesMatch() || !publishNewFile(pending.getFile(), bookmark.file))
         return bad("Could not save the comparison. Check that both takes are still available.");
@@ -6709,7 +6709,7 @@ Result saveCueDraft(const Session& session, const Take& take, const CueWarpRevie
         if (auto r = cueChoiceRecordHash(session, metadata, latest); r.failed()) return r;
         if (latest != takeRecordSHA256) return bad("The saved take changed while saving the replacement draft.");
     }
-    TemporaryFile pending(item.file, TemporaryFile::useHiddenFile);
+    StagingFile pending(item.file);
     if (!pending.getFile().replaceWithText(JSON::toString(document, false, 17), false, false, "\n") ||
         !publishNewFile(pending.getFile(), item.file))
         return bad("Could not publish a new section cue draft.");
@@ -7161,7 +7161,7 @@ Result publishCueWarpFit(const CueWarpFit& fit)
     if (fit.reuseReceipt && !fit.receipt.isSymbolicLink() &&
         text(JSON::parse(fit.receipt), "sourceSHA256") == fit.expectedSourceSHA256) return Result::ok();
     if (auto r = fit.receipt.getParentDirectory().createDirectory(); r.failed()) return r;
-    TemporaryFile staged(fit.receipt, TemporaryFile::useHiddenFile);
+    StagingFile staged(fit.receipt);
     if (!staged.getFile().replaceWithText(JSON::toString(fit.record, false, 17), false, false, "\n") ||
         !publishNewFile(staged.getFile(), fit.receipt))
         return bad("Could not publish the section fit receipt.");
@@ -7419,7 +7419,7 @@ Result stageFittedComp(const FittedCompPlan& plan, std::shared_ptr<const StagedF
     };
     if (destination.getParentDirectory().exists()) return finish(destination);
 
-    const auto scratchPath = "Sources/Generations/.variation-" + Uuid().toString();
+    const auto scratchPath = "Sources/Generations/.variation-" + Uuid().toString().substring(0, 8);
     File scratch;
     if (auto path = projectMedia::resolvePath(plan.project, scratchPath, scratch); path.failed()) return path;
     if (scratch.exists()) return bad("Could not reserve a temporary fitted take directory.");
@@ -7501,7 +7501,7 @@ Result publishFittedComp(const StagedFittedComp& trial, FittedCompMedia& out)
     if (auto path = projectMedia::resolvePath(plan.project, relative, destination); path.failed()) return path;
     if (!directory.exists())
     {
-        Scratch stage{directory.getSiblingFile(".fitted-" + Uuid().toString())};
+        Scratch stage{freshChild(directory.getParentDirectory(), ".fitted-")};
         if (stage.folder.exists()) return bad("Could not reserve the fitted take publication directory.");
         if (auto ready = stage.folder.createDirectory(); ready.failed()) return ready;
         const auto wave = stage.folder.getChildFile("Fitted.wav");

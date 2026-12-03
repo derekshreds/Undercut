@@ -143,7 +143,7 @@ Result save(const File& project, Entry input, Entry& saved)
     if (auto status = projectMedia::resolvePath(project, directory, folder); status.failed()) return status;
     if (auto status = folder.createDirectory(); status.failed()) return status;
     const auto destination = folder.getChildFile("Settings-" + Uuid().toString());
-    const auto pending = folder.getChildFile(".pending-effect-comparison-" + Uuid().toString());
+    const auto pending = freshChild(folder, ".pending-effect-comparison-");
     if (pending.exists() || pending.isSymbolicLink()) return Result::fail("Could not reserve a new effect comparison.");
     if (auto status = pending.createDirectory(); status.failed()) return status;
     const ScopeGuard clean{[&] { pending.deleteRecursively(); }};

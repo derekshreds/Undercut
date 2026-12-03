@@ -28,7 +28,7 @@ Result write(const File& f,AudioBuffer<float>& a,double peak)
     if(!std::isfinite(max)||max<1.e-7f)return Result::fail("Empty instrument print "+f.getFileName());
     a.applyGain(float(peak/max));
     for(int ch=0;ch<a.getNumChannels();++ch)a.applyGainRamp(ch,n-std::min(384,n),std::min(384,n),1,0);
-    TemporaryFile temp(f);std::unique_ptr<OutputStream> stream=temp.getFile().createOutputStream();
+    StagingFile temp(f);std::unique_ptr<OutputStream> stream=temp.getFile().createOutputStream();
     auto writer=WavAudioFormat().createWriterFor(stream,AudioFormatWriterOptions().withSampleRate(rate).withBitsPerSample(24).withNumChannels(a.getNumChannels()));
     if(!writer||!writer->writeFromAudioSampleBuffer(a,0,n))return Result::fail("Cannot write "+f.getFileName());
     writer.reset();return publishNewFile(temp.getFile(),f)?Result::ok():Result::fail("Cannot collect "+f.getFileName());

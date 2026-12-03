@@ -384,7 +384,7 @@ void Studio::auditionDelivery(bool loop, const masterDelivery::Settings &setting
             if (auto result = folder.createDirectory(); result.failed()) return result;
             const auto file = folder.getNonexistentChildFile(
                 sectionMarkers::fileStem(safe->session.name) + (loop ? " loop delivery" : " delivery"), ".wav");
-            auto pending = std::make_shared<TemporaryFile>(file, TemporaryFile::useHiddenFile);
+            auto pending = std::make_shared<StagingFile>(file);
             if (!Thread::launch([safe, context, audition, file, pending, active = std::move(active), done = std::move(done)] {
                 const auto staged = audition->stageVerifiedCopy(pending->getFile());
                 MessageManager::callAsync([safe, context, file, pending, staged, active, done] {

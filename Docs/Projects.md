@@ -22,6 +22,8 @@ In **Previous saves → Compare current loop**, select an earlier version to ren
 
 The default location is **Music/Undercut/Projects**. Undercut stores its preferences in **Library/Application Support/Undercut** on macOS, **%APPDATA%\Undercut** on Windows and **~/.config/Undercut** on Linux. New projects can be created elsewhere. Each session keeps its media paths relative to its own folder. Copy the whole project folder to move it between computers.
 
+**Folder paths on Windows.** Windows limits a file path to 259 characters unless long paths are turned on. Undercut writes files up to 154 characters deep inside a project folder, so keep the folder's own path to 104 characters or fewer; the default location is well within that. Unpacking, copying or transferring a project first builds it in a hidden folder beside the destination, which needs a little more room. Undercut warns when you open a project whose folder is too deep, and stops a copy or unpack that would not fit before it starts. On a PC with long paths turned on, the limit doesn't apply. [Maximum path length limitation](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation)
+
 On Windows, run **Tools → Undercut Project Files.exe** from the extracted package to add Undercut to File Explorer’s **Open with** menu for project files and `.undercutpack` archives. Explorer handles your choice of default app. Run the tool again to remove the entry, or run it from a new location after moving the package.
 
 ```text

@@ -1,4 +1,5 @@
 #include "../Tests/Smoke.h"
+#include "Model/PublishFile.h"
 #include "UI/Studio.h"
 #include "OfflineCommands.h"
 
@@ -96,7 +97,7 @@ class Application final : public juce::JUCEApplication
                 [this, out, scratch]
                 {
                     auto img = preview->createComponentSnapshot(preview->getLocalBounds(), true);
-                    juce::TemporaryFile temp(out);
+                    studio::StagingFile temp(out);
                     auto stream = temp.getFile().createOutputStream();
                     bool ok = stream && juce::PNGImageFormat().writeImageToStream(img, *stream);
                     stream.reset();

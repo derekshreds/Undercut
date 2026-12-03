@@ -182,7 +182,7 @@ Result collect(const File& folder, const char* name, AudioBuffer<float> audio, f
     for (int channel = 0; channel < audio.getNumChannels(); ++channel)
         audio.applyGainRamp(channel, audio.getNumSamples()-192, 192, 1.f, 0.f);
     const auto file = folder.getChildFile(String(name) + ".wav");
-    TemporaryFile pending(file);
+    StagingFile pending(file);
     std::unique_ptr<OutputStream> stream = pending.getFile().createOutputStream();
     auto writer = WavAudioFormat().createWriterFor(stream, AudioFormatWriterOptions().withSampleRate(rate)
         .withNumChannels(audio.getNumChannels()).withBitsPerSample(24));

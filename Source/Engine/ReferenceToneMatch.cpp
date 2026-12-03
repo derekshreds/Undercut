@@ -311,7 +311,7 @@ juce::Result saveToneMatchPreset(const juce::File &file, const ToneMatch &match)
         return Result::fail("Choose a new .vstpreset filename.");
     MemoryBlock bytes;
     if (const auto captured = captureToneMatchPreset(match, bytes); captured.failed()) return captured;
-    TemporaryFile temp(file);
+    StagingFile temp(file);
     if (!temp.getFile().replaceWithData(bytes.getData(), bytes.getSize()) || !publishNewFile(temp.getFile(), file))
         return Result::fail("Could not publish the new Spectral EQ preset.");
     return Result::ok();

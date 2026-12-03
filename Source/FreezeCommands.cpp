@@ -94,7 +94,7 @@ int runFreezeCommand(const StringArray &args)
         DynamicObject::Ptr report = new DynamicObject;
         report->setProperty("version", 1);
         report->setProperty("tracks", var(tracks));
-        TemporaryFile pending(out);
+        StagingFile pending(out);
         if (!pending.getFile().replaceWithText(JSON::toString(var(report.get()), false, 17)) ||
             !publishNewFile(pending.getFile(), out))
             return fail("Could not write the report.");
@@ -186,7 +186,7 @@ int runFreezeCommand(const StringArray &args)
                     return fail(r.getErrorMessage());
             }
         }
-        TemporaryFile pending(out);
+        StagingFile pending(out);
         s.manifestName = pending.getFile().getFileName();
         if (auto r = saveSession(s); r.failed())
             return fail(r.getErrorMessage());

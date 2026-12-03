@@ -172,7 +172,7 @@ class RenderReportWindow final : public juce::DocumentWindow
             {
                 auto f = report.file.getParentDirectory().getNonexistentChildFile(
                     report.file.getFileNameWithoutExtension() + " measurement", ".txt");
-                juce::TemporaryFile temp(f);
+                studio::StagingFile temp(f);
                 status = temp.getFile().replaceWithText(report.summary(), false, false, "\n") &&
                                  publishNewFile(temp.getFile(), f)
                              ? "Saved " + f.getFileName()

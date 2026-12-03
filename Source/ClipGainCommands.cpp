@@ -108,7 +108,7 @@ int runClipGainCommand(const StringArray &args)
         }
         if (auto r = dest.getParentDirectory().createDirectory(); r.failed())
             return fail(r.getErrorMessage());
-        TemporaryFile part(dest);
+        StagingFile part(dest);
         if (!part.getFile().replaceWithText(JSON::toString(var(d.get()), false, 17)) ||
             !publishNewFile(part.getFile(), dest))
             return fail("Could not write clip gain report.");

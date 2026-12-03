@@ -97,7 +97,7 @@ Result recoverSourceMix(const File &project, const Print &print, const File &new
     if (auto r = resolveFile(project, print.state, false, main); r.failed())
         return r;
     const auto source = main.getSiblingFile("Source.undercutversion");
-    TemporaryFile staged(newManifest);
+    StagingFile staged(newManifest);
     if (!source.existsAsFile() || source.isSymbolicLink() || !source.copyFileTo(staged.getFile()) ||
         SHA256(staged.getFile()).toHexString() != print.sessionSha256)
         return Result::fail("The captured source session is missing or has changed.");

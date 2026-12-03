@@ -179,9 +179,12 @@ void checkWarpedEnvelope()
     thumb.reset(1, 48000., 96000);
     thumb.addBlock(0, pulse, 0, pulse.getNumSamples());
     Image image(Image::ARGB, 400, 60, true);
-    Graphics g(image);
-    g.setColour(Colours::white);
-    drawClipWaveform(g, thumb, image.getBounds(), 0, 1.f, map, c, 0., [](int x) { return x / 100.; });
+    {
+        // End the context before reading pixels: on Windows a Direct2D image receives the drawing only then.
+        Graphics g(image);
+        g.setColour(Colours::white);
+        drawClipWaveform(g, thumb, image.getBounds(), 0, 1.f, map, c, 0., [](int x) { return x / 100.; });
+    }
     auto raised = [&](int start) {
         int count = 0;
         for (int x = start; x < start + 9; ++x)

@@ -6,6 +6,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/utf-8>")
+    # Standard C++ rules for lambdas and ?:, as Clang and GCC apply them. MSVC's defaults reject constexpr locals used
+    # in lambdas, misread `this` in nested lambdas, and decay arrays chosen with ?: to pointers.
+    add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:/permissive->" "$<$<COMPILE_LANGUAGE:CXX>:/Zc:lambda>")
 endif()
 
 set(JUCE_SOURCE_DIR "" CACHE PATH "Use an existing JUCE 8.0.12 checkout")
@@ -101,6 +104,7 @@ target_sources(Undercut PRIVATE
     Source/Model/DubstepBass.cpp
     Source/Model/DubstepDrums.cpp
     Source/Model/ProjectMedia.cpp
+    Source/Model/PublishFile.cpp
     Source/Model/ChannelRack.cpp
     Source/Model/EffectComparisonArchive.cpp
     Source/Model/PartFitAuditionArchive.cpp
@@ -479,3 +483,8 @@ if(MINGW)
     target_link_options(TideRender PRIVATE -municode -static)
 endif()
 install(TARGETS TideRender RUNTIME DESTINATION Tools)
+if(MSVC)
+    # Paths longer than 259 characters, on PCs where Windows allows them.
+    target_sources(Undercut PRIVATE Source/LongPaths.manifest)
+    target_sources(TideRender PRIVATE Source/LongPaths.manifest)
+endif()

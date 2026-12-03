@@ -108,7 +108,7 @@ int runOfflineCommand(const StringArray &args)
             return failure("Choose a new MIDI output file.");
         if (auto r = out.getParentDirectory().createDirectory(); r.failed())
             return failure(r.getErrorMessage());
-        TemporaryFile tmp(out);
+        StagingFile tmp(out);
         if (auto r =
                 exportMidiConductor(s, tmp.getFile(), timeline::bounds(s, args.contains("--loop-range")));
             r.failed())
@@ -132,7 +132,7 @@ int runOfflineCommand(const StringArray &args)
         const auto out=file("--output");
         if(out==File{} || out.exists() || !out.hasFileExtension("txt"))return failure("Choose a new .txt file for the score guide.");
         if(auto r=out.getParentDirectory().createDirectory();r.failed())return failure(r.getErrorMessage());
-        TemporaryFile tmp(out);
+        StagingFile tmp(out);
         if(!tmp.getFile().replaceWithText(guide+"\n") || !publishNewFile(tmp.getFile(),out))return failure("Could not publish the new score guide.");
         std::cout<<out.getFullPathName().toStdString()<<'\n';return 0;
     }
@@ -241,7 +241,7 @@ int runOfflineCommand(const StringArray &args)
             return failure("Choose a new directory.");
         if (auto r = destination.getParentDirectory().createDirectory(); r.failed())
             return failure(r.getErrorMessage());
-        auto stage = destination.getSiblingFile(".pending-" + Uuid().toString());
+        auto stage = freshChild(destination.getParentDirectory(), ".pending-");
         if (auto r = stage.createDirectory(); r.failed())
             return failure(r.getErrorMessage());
         ScopeGuard discard{[&]
@@ -387,7 +387,7 @@ int runOfflineCommand(const StringArray &args)
                 return failure("Choose one MIDI track number and a new .mid output path.");
             if (auto result = target.getParentDirectory().createDirectory(); result.failed())
                 return failure(result.getErrorMessage());
-            TemporaryFile tmp(target);
+            StagingFile tmp(target);
             auto result =
                 exportMidi(s, track, tmp.getFile(), timeline::bounds(s, args.contains("--loop-range")));
             if (result.failed())
@@ -494,7 +494,7 @@ int runOfflineCommand(const StringArray &args)
         }
         else
         {
-            TemporaryFile pendingAudio(audio);
+            StagingFile pendingAudio(audio);
             const auto issue = e.exportAudio(s, pendingAudio.getFile(), track, args.contains("--loop-range"),args.contains("--premaster"));
             if (issue.isNotEmpty()) return failure(issue);
             if (!publishNewFile(pendingAudio.getFile(), audio))
@@ -529,7 +529,7 @@ int runOfflineCommand(const StringArray &args)
     {
         if(!measurement.stereoImage)return failure("A stereo report requires a two-channel source.");
         if(auto r=imageReport.getParentDirectory().createDirectory();r.failed())return failure(r.getErrorMessage());
-        TemporaryFile out(imageReport);
+        StagingFile out(imageReport);
         if(!out.getFile().replaceWithText(JSON::toString(measurement.stereoMeasurement(),false,15)) ||
            !publishNewFile(out.getFile(),imageReport))return failure("Could not publish stereo measurements.");
     }
@@ -539,7 +539,7 @@ int runOfflineCommand(const StringArray &args)
     {
         if (auto r = report.getParentDirectory().createDirectory(); r.failed())
             return failure(r.getErrorMessage());
-        TemporaryFile pending(report);
+        StagingFile pending(report);
         if (!pending.getFile().replaceWithText(summary, false, false, "\n") ||
             !publishNewFile(pending.getFile(), report))
             return failure("Could not save measurement.");

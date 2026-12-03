@@ -5,6 +5,12 @@
 #include <juce_cryptography/juce_cryptography.h>
 #include <map>
 #include <filesystem>
+#if JUCE_WINDOWS
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 namespace studio::samplerFiles
 {
@@ -36,7 +42,7 @@ Result install(const File& root,const String& hash,const uint8* bytes,int count)
     auto valid=[&]{return file.existsAsFile() && file.getSize()==count && SHA256(file).toHexString()==hash;};
     if(file.exists())return valid()?Result::ok():Result::fail("Stored sampler data changed at "+relative);
     if(auto r=file.getParentDirectory().createDirectory();r.failed())return r;
-    TemporaryFile temp(file);
+    StagingFile temp(file);
     if(!temp.getFile().replaceWithData(bytes,size_t(count)))return Result::fail("Could not collect "+relative);
     if(!publishNewFile(temp.getFile(),file) && !valid())return Result::fail("Could not publish "+relative);
     return Result::ok();

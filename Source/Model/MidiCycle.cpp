@@ -202,7 +202,7 @@ var descriptor(const MidiCycleCapture& c, const Session& timing, bool closed, in
 Result receipt(const MidiCycleCapture& c, const Session& timing, bool closed, int events,
                bool closeSostenuto = true)
 {
-    TemporaryFile tmp(c.receipt);
+    StagingFile tmp(c.receipt);
     const auto record = descriptor(c, timing, closed, events, closeSostenuto);
     if (closed &&
         (record["midiSha256"].toString().length() != 64 || record["journalSha256"].toString().length() != 64))
@@ -369,7 +369,7 @@ Result materialize(MidiCycleCapture& capture, const Session& timing, const Event
         MidiFile file;
         file.setTicksPerQuarterNote(ppq);
         file.addTrack(sequence);
-        TemporaryFile staging(capture.midiFile);
+        StagingFile staging(capture.midiFile);
         auto output = staging.getFile().createOutputStream();
         if (!output || !file.writeTo(*output, 0))
             return failure("could not encode the original MIDI performance.");
@@ -605,7 +605,7 @@ Result MidiCycleRecorder::openJournal()
     if (auto r = validateClock(c, d.timing); r.failed())
         return r;
     auto path = journalFor(c.midiFile);
-    TemporaryFile staging(path);
+    StagingFile staging(path);
     {
         auto file = staging.getFile().createOutputStream();
         if (!file || !file->write("UNDCMCY1", 8) || !file->write(c.id.toRawUTF8(), 32))
@@ -833,7 +833,7 @@ Result collectedMidi(const Session& s, const MidiCycleCapture& c, String& relati
         const std::array<File, 3> files{c.midiFile, c.receipt, journalFor(c.midiFile)};
         if (!dest.exists())
         {
-            auto pending = root.getChildFile(".collect-" + Uuid().toString());
+            auto pending = freshChild(root, ".collect-");
             if (auto r = pending.createDirectory(); r.failed())
                 return r;
             struct Clean

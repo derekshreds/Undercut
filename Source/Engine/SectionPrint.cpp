@@ -54,7 +54,7 @@ Result Batch::begin(const Session& s,bool loop,const File& newFolder)
         if(cut.endFrame<=cut.firstFrame)return Result::fail("A section is shorter than one sample at this export rate.");
     if(auto r=newFolder.getParentDirectory().createDirectory();r.failed())return r;
     destination=newFolder;
-    staging=newFolder.getSiblingFile(".pending-sections-"+Uuid().toString());
+    staging=freshChild(newFolder.getParentDirectory(), ".pending-sections-");
     project=s.name;rate=s.renderRate;bits=s.renderBits;tail=std::llround(s.exportTailSeconds*rate);
     return staging.createDirectory();
 }

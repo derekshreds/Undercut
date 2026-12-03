@@ -92,7 +92,7 @@ Result publishGuide(const Session& s, const Guide& guide, const MemoryBlock& exp
     const auto text = encodeGuide(s, guide);
     if (text.getNumBytesAsUTF8() > size_t(maxGuideBytes))
         return Result::fail("The production guide is too large.");
-    TemporaryFile staged(target);
+    StagingFile staged(target);
     MemoryBlock replacement;
     if (!staged.getFile().replaceWithText(text, false, false, "\n") ||
         !staged.getFile().loadFileAsData(replacement))

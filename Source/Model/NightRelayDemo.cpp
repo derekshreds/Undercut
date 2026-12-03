@@ -30,7 +30,7 @@ juce::Result makeNightRelay(const juce::File &directory, Session &destination)
          UndercutSessionData::Journal_dataSize}};
     for (const auto &a : assets)
     {
-        TemporaryFile temp(a.target);
+        StagingFile temp(a.target);
         if (!temp.getFile().replaceWithData(a.bytes, size_t(a.size)) ||
             !publishNewFile(temp.getFile(), a.target))
             return Result::fail("Could not collect " + a.target.getFileName());

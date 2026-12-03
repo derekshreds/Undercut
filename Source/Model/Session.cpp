@@ -1069,7 +1069,7 @@ Result saveSessionSnapshot(const Session &s, const File &file,const File& collec
         return valid;
     if (auto result = file.getParentDirectory().createDirectory(); result.failed())
         return result;
-    TemporaryFile staged(file);
+    StagingFile staged(file);
     auto root=collectedMediaRoot;
     if(root==File{} && file.isAChildOf(s.folder))root=s.folder;
     if(auto r=writeManifest(s,staged.getFile(),root);r.failed())return r;
@@ -1088,7 +1088,7 @@ Result saveSession(const Session &s)
     if (auto result = createLayout(s.folder); result.failed())
         return result;
     const auto target = sessionFile(s);
-    TemporaryFile tmp(target);
+    StagingFile tmp(target);
     if(auto r=writeManifest(s,tmp.getFile(),s.folder);r.failed())return r;
     static CriticalSection inProcessSaves;
     const ScopedLock localLock(inProcessSaves);
@@ -1104,7 +1104,7 @@ Result saveSession(const Session &s)
         if (auto r = versions.createDirectory(); r.failed())
             return r;
         auto revision = newRevision(s, {});
-        TemporaryFile staged(revision);
+        StagingFile staged(revision);
         if (!target.copyFileTo(staged.getFile()) || !publishNewFile(staged.getFile(), revision))
             return Result::fail(
                 "Could not preserve the previous save. The existing project is still in place.");
@@ -1467,7 +1467,7 @@ Result restoreVersionAsCopy(const Session &current, const File &revision, Sessio
             .getFileName();
     // Saving a version as a new mix never rolls back the open manifest or its collected media.
     auto target = sessionFile(previous);
-    TemporaryFile staging(target);
+    StagingFile staging(target);
     if (!revision.copyFileTo(staging.getFile()) || !publishNewFile(staging.getFile(), target))
         return Result::fail("Could not create a new copy of this version.");
     restored = std::move(previous);
@@ -1523,7 +1523,7 @@ Result importAudioFile(Session &s, const File &source, int index, double beat, A
                                                                        source.getFileExtension());
     if (target != source)
     {
-        TemporaryFile temp(target);
+        StagingFile temp(target);
         if (!source.copyFileTo(temp.getFile()))
             return Result::fail("Could not copy " + source.getFileName() + " into the project.");
         if (!unchanged()) return Result::fail("The audio file changed while being collected. Drag it again.");

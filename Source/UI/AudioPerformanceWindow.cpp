@@ -148,7 +148,7 @@ class PerformancePanel final : public Component, private Timer
                 if (!safe || picker.getResult() == File{}) return;
                 auto target = picker.getResult();
                 if (!target.hasFileExtension("json")) target = target.withFileExtension("json");
-                TemporaryFile pending(target);
+                StagingFile pending(target);
                 if (target.exists() || target.isSymbolicLink() ||
                     !pending.getFile().replaceWithText(JSON::toString(json, false, 15) + "\n") ||
                     !publishNewFile(pending.getFile(), target))

@@ -45,7 +45,7 @@ Result takeRecording(const File &file, const Session &s, const Clip &score, bool
             music.addSample(1, first + i, float(amp * (tone - width)));
         }
     }
-    TemporaryFile tmp(file);
+    StagingFile tmp(file);
     std::unique_ptr<OutputStream> out = tmp.getFile().createOutputStream();
     auto w = WavAudioFormat().createWriterFor(
         out, AudioFormatWriterOptions().withSampleRate(rate).withNumChannels(2).withBitsPerSample(24));

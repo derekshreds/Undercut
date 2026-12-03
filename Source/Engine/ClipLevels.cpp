@@ -315,7 +315,7 @@ Result print(const Session &original, std::vector<Clip> clips, Range<double> ran
         return fail("The clip exceeds the supported stereo WAV duration.");
     if (auto r = dest.getParentDirectory().createDirectory(); r.failed())
         return r;
-    TemporaryFile tmp(dest);
+    StagingFile tmp(dest);
     std::unique_ptr<OutputStream> stream = tmp.getFile().createOutputStream();
     auto writer = WavAudioFormat().createWriterFor(
         stream,
@@ -345,7 +345,7 @@ Result printReversed(const Session &session, const Clip &clip, const File &dest,
 {
     if (dest == File{} || dest.exists() || dest.isSymbolicLink())
         return fail("Choose a new file for the reversed audio.");
-    TemporaryFile forward(dest);
+    StagingFile forward(dest);
     auto source = clip;
     source.gain.muted = false;
     if (auto prepared = print(session, source, forward.getFile(), cancel); prepared.failed()) return prepared;
@@ -356,7 +356,7 @@ Result printReversed(const Session &session, const Clip &clip, const File &dest,
     std::unique_ptr<AudioFormatReader> reader(wav.createReaderFor(input.release(), true));
     if (!reader || reader->numChannels != 2 || !reader->usesFloatingPointData || reader->lengthInSamples < 1)
         return fail("The isolated clip print is unavailable or incomplete.");
-    TemporaryFile reversed(dest);
+    StagingFile reversed(dest);
     std::unique_ptr<OutputStream> stream = reversed.getFile().createOutputStream();
     auto writer = wav.createWriterFor(stream, AudioFormatWriterOptions().withSampleRate(reader->sampleRate)
                                           .withNumChannels(2).withBitsPerSample(32));
@@ -404,7 +404,7 @@ Result plan(const Session &s, int t, int ci, const Options &o, const File &desti
         return fail("Choose a new comparison folder inside this project's Comparisons/Clip levels.");
     if (auto r = destination.getParentDirectory().createDirectory(); r.failed())
         return r;
-    PendingDirectory pending{destination.getSiblingFile(".pending-levels-" + Uuid().toString())};
+    PendingDirectory pending{freshChild(destination.getParentDirectory(), ".pending-levels-")};
     if (auto r = pending.f.createDirectory(); r.failed())
         return r;
     pending.owned = true;
@@ -461,7 +461,7 @@ Result plan(const Session &s, int t, int ci, const Options &o, const File &desti
         data.trimConstrained |= std::abs(v - goal) > .00001;
         return clipGain::setTrim(updated, float(v));
     };
-    std::unique_ptr<TemporaryFile> dry;
+    std::unique_ptr<StagingFile> dry;
     if (o.method == Method::ride)
     {
         const auto *performance = &before;
@@ -470,7 +470,7 @@ Result plan(const Session &s, int t, int ci, const Options &o, const File &desti
         {
             if (auto r = clipGain::replaceVisibleRide(updated, {}, map); r.failed())
                 return r;
-            dry = std::make_unique<TemporaryFile>(pending.f.getChildFile("Unridden.wav"));
+            dry = std::make_unique<StagingFile>(pending.f.getChildFile("Unridden.wav"));
             plain = dry->getFile();
             if (auto r = print(s, updated, plain, cancel); r.failed())
                 return r;

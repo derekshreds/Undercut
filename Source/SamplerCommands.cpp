@@ -52,7 +52,7 @@ int runSamplerCommand(const StringArray& a)
         obj->setProperty("boundaries",frames);obj->setProperty("transients",transients);obj->setProperty("sampleRate",plan.rate);
         obj->setProperty("frames",int64(plan.frames));obj->setProperty("pads",layout.pads);obj->setProperty("tracks",layout.tracks);obj->setProperty("sourceSHA256",plan.sourceSHA256);
         if(auto mkdir=output.getParentDirectory().createDirectory();mkdir.failed())return fail(mkdir.getErrorMessage());
-        TemporaryFile temp(output);
+        StagingFile temp(output);
         if(!temp.getFile().replaceWithText(JSON::toString(var(obj.get())),false,false,"\n")||!publishNewFile(temp.getFile(),output))return fail("Could not publish the slice map.");
     }else{
         std::vector<Track> pages;if((r=samplerSlices::buildTracks(scratch,ConductorMap(s),plan,source.name,pages)).failed())return fail(r.getErrorMessage());

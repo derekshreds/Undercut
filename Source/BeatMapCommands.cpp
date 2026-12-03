@@ -189,7 +189,7 @@ int runBeatMapCommand(const juce::StringArray &args)
     String portable;
     if (auto r = beatmap::portableFingerprint(s, track, clip, portable); r.failed())
         return fail(r.getErrorMessage());
-    TemporaryFile staging(out);
+    StagingFile staging(out);
     if (readingReview)
     {
         const bool same = draft.getDynamicObject()->hasProperty("contentStamp")

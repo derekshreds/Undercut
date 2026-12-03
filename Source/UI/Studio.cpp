@@ -2300,7 +2300,7 @@ void Studio::exportConductorFile(bool loop)
     auto path = folder.getNonexistentChildFile(
         safeName(session.name) + (loop ? " - Loop conductor" : " - Song conductor"), ".mid");
     auto range = timeline::bounds(session, loop, conductorMap);
-    TemporaryFile tmp(path);
+    StagingFile tmp(path);
     auto r = exportMidiConductor(session, tmp.getFile(), range);
     if (r.failed())
     {
@@ -3866,6 +3866,9 @@ void Studio::finishSessionReset(Session next)
     if (session.sections.size()>1) arrangement.fitSong();
     remember();
     beginRecovery();
+    if (problem.isEmpty())
+        if (const auto deep = pathLengthProblem(session.folder, longestProjectPath); deep.isNotEmpty())
+            problem = "Project opened. " + deep;
     notify(problem.isEmpty() ? "Project opened" : problem);
 }
 void Studio::load(const File& file, std::function<void()> opened, bool allowUnavailableMedia)
@@ -4508,7 +4511,7 @@ void Studio::exportSession(bool stems, bool useLoopRange, bool masterFeeds, bool
 void Studio::exportNext()
 {
     auto batch = exportBatch;
-    const auto pendingMix = batch ? nullptr : std::make_shared<TemporaryFile>(exportDir);
+    const auto pendingMix = batch ? nullptr : std::make_shared<StagingFile>(exportDir);
     notify(batch && exportBeforeMaster ? "Printing all master inputs together..."
            : batch ? "Rendering stem " + String(exportIndex + 1) + " of " + String(batch->size()) + "..."
                    : "Rendering stereo mixdown...");

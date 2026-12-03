@@ -148,9 +148,14 @@ if (-not $vs) {
         if ($NoInstall) { Stop-Build "Visual Studio at $($existing.installationPath) lacks: $($components -join ', ')" }
         Write-Host "Adding the C++ build tools to Visual Studio at $($existing.installationPath)..."
         $setup = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\setup.exe'
-        $modify = @('modify', '--installPath', "`"$($existing.installationPath)`"", '--add', 'Microsoft.VisualStudio.Workload.VCTools', '--includeRecommended', '--passive', '--norestart', '--wait')
+        # Build Tools calls the C++ workload VCTools; Community, Professional and Enterprise call it NativeDesktop.
+        $workload = 'Microsoft.VisualStudio.Workload.NativeDesktop'
+        if ($existing.productId -eq 'Microsoft.VisualStudio.Product.BuildTools') { $workload = 'Microsoft.VisualStudio.Workload.VCTools' }
+        # The installed setup.exe rejects --wait (exit code 87); only the vs_*.exe bootstrappers accept it.
+        # Start it elevated so -Wait follows the process that does the install.
+        $modify = @('modify', '--installPath', "`"$($existing.installationPath)`"", '--add', $workload, '--includeRecommended', '--passive', '--norestart')
         foreach ($c in $components) { $modify += @('--add', $c) }
-        $process = Start-Process -FilePath $setup -ArgumentList $modify -Wait -PassThru
+        $process = Start-Process -FilePath $setup -ArgumentList $modify -Verb RunAs -Wait -PassThru
         if ($process.ExitCode -ne 0 -and $process.ExitCode -ne 3010) { Stop-Build "The Visual Studio installer exited with code $($process.ExitCode)." }
     } else {
         $override = '--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended'
@@ -297,7 +302,9 @@ if ($Linux) {
         Install-WithWinget 'Docker.DockerDesktop'
         Stop-Build 'Docker Desktop is installed. Start it once (Windows may need a restart first), then run this again.'
     }
-    & docker info *> $null
+    # docker info prints warnings on stderr even when Docker is running, and Windows PowerShell turns redirected
+    # native stderr into a terminating error under 'Stop', so let cmd discard the output.
+    & cmd /c 'docker info >nul 2>&1'
     if ($LASTEXITCODE -ne 0) { Stop-Build 'Start Docker Desktop, wait until it is running, then run this again.' }
     $image = 'undercut-linux-builder:x64'
     Invoke-Tool docker @('build', '-q', '--platform', 'linux/amd64', '-t', $image,

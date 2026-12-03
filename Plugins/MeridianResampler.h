@@ -3,7 +3,7 @@
 #include <array>
 #include <cmath>
 #include <vector>
-#if defined(__ARM_NEON) || defined(__aarch64__)
+#if defined(__ARM_NEON) || defined(__aarch64__) || defined(_M_ARM64)
 #include <arm_neon.h>
 #elif defined(__SSE2__) || defined(_M_X64)
 #include <emmintrin.h>
@@ -47,7 +47,7 @@ class SincBank
         const auto *h = q.h.data() + size_t(row) * q.taps + first;
         float a = 0, b = 0;
         int k = 0, count = last - first;
-#if defined(__ARM_NEON) || defined(__aarch64__)
+#if defined(__ARM_NEON) || defined(__aarch64__) || defined(_M_ARM64)
         float32x4_t u = vdupq_n_f32(0), v = u;
         for (; k + 4 <= count; k += 4)
         {

@@ -33,7 +33,7 @@ juce::Result storeOriginal(const juce::File &project, const juce::File &source, 
             : folder.getNonexistentChildFile(source.getFileNameWithoutExtension(), source.getFileExtension());
     if (source != destination)
     {
-        juce::TemporaryFile temporary(destination);
+        studio::StagingFile temporary(destination);
         if (!source.copyFileTo(temporary.getFile()) || !publishNewFile(temporary.getFile(), destination))
             return juce::Result::fail("Could not copy the original MIDI file into the project.");
     }
@@ -165,7 +165,7 @@ juce::Result collectMidiTakeFile(const Session& session,const juce::File& source
     const auto sources=session.folder.getChildFile("Sources"),midi=sources.getChildFile("MIDI"),takes=midi.getChildFile("Takes");
     if(sources.isSymbolicLink()||midi.isSymbolicLink()||takes.isSymbolicLink())return Result::fail("Choose a project-local MIDI source folder.");
     if(auto r=takes.createDirectory();r.failed())return r;
-    TemporaryFile pending(takes.getChildFile("take.mid"));
+    StagingFile pending(takes.getChildFile("take.mid"));
     if(!source.copyFileTo(pending.getFile()))return Result::fail("Could not collect the MIDI file.");
     MidiFile midiFile;
     {
@@ -256,7 +256,7 @@ juce::Result placeMidiFileImport(Session& session, MidiFileImport&& input, const
         SHA256(archive).toHexString() != hash)
     {
         archive = midi.getNonexistentChildFile(input.source.getFileNameWithoutExtension(), input.source.getFileExtension());
-        TemporaryFile temporary(archive);
+        StagingFile temporary(archive);
         if (!temporary.getFile().replaceWithData(input.bytes.getData(), input.bytes.getSize()) ||
             !publishNewFile(temporary.getFile(), archive))
             return Result::fail("Could not collect the original MIDI file.");
@@ -353,7 +353,7 @@ juce::Result makeMidiProject(const juce::File &source, const juce::File &folder,
         return juce::Result::fail("Choose a new project directory.");
     if (auto r = folder.getParentDirectory().createDirectory(); r.failed())
         return r;
-    const auto staging = folder.getSiblingFile(".pending-midi-" + juce::Uuid().toString());
+    const auto staging = freshChild(folder.getParentDirectory(), ".pending-midi-");
     if (auto r = staging.createDirectory(); r.failed())
         return r;
     juce::ScopeGuard cleanup{[&] {
@@ -380,7 +380,7 @@ juce::Result publishMidi(const juce::MidiFile &file, int type, const juce::File 
 {
     if (newFile && (destination == juce::File{} || destination.exists() || destination.isSymbolicLink()))
         return juce::Result::fail("Choose a new MIDI filename.");
-    juce::TemporaryFile temporary(destination);
+    studio::StagingFile temporary(destination);
     {
         auto output = temporary.getFile().createOutputStream();
         if (!output || !file.writeTo(*output, type))

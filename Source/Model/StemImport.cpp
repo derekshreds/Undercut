@@ -231,7 +231,7 @@ Result Prepared::collect(Session session, const std::vector<Print>& prints, int 
     File audio;
     if (auto resolved = projectMedia::resolvePath(session.folder, "Sources/Audio", audio); resolved.failed()) return resolved;
     destination = audio.getNonexistentChildFile("Imported stem set", {});
-    staging = audio.getChildFile(".pending-stem-import-" + Uuid().toString());
+    staging = freshChild(audio, ".pending-stem-import-");
     if (auto made = staging.createDirectory(); made.failed()) return made;
 
     int64 totalBytes = map ? map->bytes : 0;

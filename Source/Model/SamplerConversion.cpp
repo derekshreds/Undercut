@@ -118,7 +118,7 @@ Result publishInstrument(Session& session, Track instrument, const String& suffi
         return resolved;
     if (auto result = parent.createDirectory(); result.failed()) return result;
     const auto destination = parent.getNonexistentChildFile(sectionMarkers::fileStem(instrument.name) + suffix, {});
-    const auto stage = parent.getChildFile(".pending-" + Uuid().toString());
+    const auto stage = freshChild(parent, ".pending-");
     if (auto result = stage.createDirectory(); result.failed()) return result;
     const ScopeGuard discard{[&] { if (stage.isDirectory()) stage.deleteRecursively(); }};
 
@@ -244,7 +244,7 @@ Result insert(Session& session,const Source& source,const File& wave,const sampl
     if(finalParent.isSymbolicLink() || finalParent.getParentDirectory().isSymbolicLink())return Result::fail("Choose a project-local sampler folder.");
     if(auto r=finalParent.createDirectory();r.failed())return r;
     auto destination=finalParent.getNonexistentChildFile(sectionMarkers::fileStem(source.name)+" slices",{});
-    const auto stage=finalParent.getChildFile(".pending-"+Uuid().toString());
+    const auto stage=freshChild(finalParent, ".pending-");
     if(auto r=stage.createDirectory();r.failed())return r;
     const ScopeGuard discard{[&]{if(stage.isDirectory())stage.deleteRecursively();}};
     if(!wave.copyFileTo(stage.getChildFile("Printed source.wav")))return Result::fail("Could not collect the edited sample.");

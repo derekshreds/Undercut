@@ -848,7 +848,7 @@ struct Staged
 {
     explicit Staged(File dest)
         : destination(std::move(dest)),
-          folder(destination.getSiblingFile(".pending-take-comparison-" + Uuid().toString()))
+          folder(freshChild(destination.getParentDirectory(), ".pending-take-comparison-"))
     {
     }
     ~Staged()

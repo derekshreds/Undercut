@@ -9,7 +9,7 @@ get_filename_component(studio_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE
 add_subdirectory("${studio_root}" studio EXCLUDE_FROM_ALL)
 juce_add_console_app(SurgeFreezePass PRODUCT_NAME SurgeFreezePass)
 target_sources(SurgeFreezePass PRIVATE SurgePass.cpp)
-foreach(unit Comp Conductor ConductorClock Elastic Freeze FreezeHistory Groove MidiExpression Session)
+foreach(unit Comp Conductor ConductorClock Elastic Freeze FreezeHistory Groove MidiExpression PublishFile Session)
     target_sources(SurgeFreezePass PRIVATE "${studio_root}/Source/Model/${unit}.cpp")
 endforeach()
 foreach(unit AudioCapture ElasticAudio Engine FreezeRender LatencyReport LoudnessMeter PresetInterchange

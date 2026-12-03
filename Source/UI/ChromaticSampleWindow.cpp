@@ -23,7 +23,7 @@ std::shared_ptr<TemporaryFile> samplePrint()
     const auto temp = std::filesystem::temp_directory_path(error);
     if (error) return std::make_shared<TemporaryFile>(".wav");
     const auto file = File(String::fromUTF8(temp.u8string().c_str())).getChildFile("Undercut sample " + Uuid().toString() + ".wav");
-    return std::make_shared<TemporaryFile>(file, TemporaryFile::useHiddenFile);
+    return std::make_shared<StagingFile>(file);
 }
 
 std::optional<int> noteNumber(const String& input)

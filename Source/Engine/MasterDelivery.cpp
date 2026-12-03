@@ -288,8 +288,8 @@ Result limitPeaks(AudioFormatReader &reader, const File &destination, double dri
 
 struct LimitedCandidate
 {
-    explicit LimitedCandidate(const File &destination) : audio(destination, TemporaryFile::useHiddenFile) {}
-    TemporaryFile audio;
+    explicit LimitedCandidate(const File &destination) : audio(destination) {}
+    StagingFile audio;
     Prepared signal;
     GainChoice choice;
     double driveDb = 0.;
@@ -350,7 +350,7 @@ Result writePrepared(const File &source, const File &destination, const Settings
         return Result::fail("The master has no measurable integrated loudness at this ceiling. Use at least 400 ms of audio above the loudness gate.");
     auto &reader = *(limited ? limited->signal.reader : p.reader);
 
-    TemporaryFile pending(destination);
+    StagingFile pending(destination);
     auto encoder = openWav(pending.getFile(), reader.sampleRate, 2, settings.bits, metadata);
     if (!encoder) return Result::fail("Could not open the delivery WAV for writing.");
     auto actualSettings = settings;
@@ -566,7 +566,7 @@ Result writeVariants(const File &source, const File &destination, const std::vec
     });
     Prepared prepared;
     if (auto result = prepare(source, highest->settings.ceilingDbtp, prepared, cancel); result.failed()) return result;
-    const auto staging = destination.getSiblingFile(".pending-masters-" + Uuid().toString());
+    const auto staging = freshChild(destination.getParentDirectory(), ".pending-masters-");
     if (auto result = staging.createDirectory(); result.failed()) return result;
     bool published = false;
     const ScopeGuard cleanup{[&] { if (!published) staging.deleteRecursively(); }};

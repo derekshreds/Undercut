@@ -589,7 +589,7 @@ juce::Result save(const GrooveTemplate &g, const juce::File &file)
     auto data = encode(g);
     data.getDynamicObject()->setProperty("format", "Undercut groove");
     data.getDynamicObject()->setProperty("version", 2);
-    juce::TemporaryFile staging(file);
+    studio::StagingFile staging(file);
     if (!staging.getFile().replaceWithText(juce::JSON::toString(data, false) + "\n") ||
         !publishNewFile(staging.getFile(), file))
         return juce::Result::fail("Could not publish the new groove file.");

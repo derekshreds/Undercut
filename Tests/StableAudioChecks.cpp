@@ -300,7 +300,7 @@ void audioVariationReturnChecks(const File& scratch, const MemoryBlock& resultWa
     auto track = makeTrack("audio", "Copper bass", 0);
     Clip clip;
     clip.name = "Copper bass phrase";
-    clip.file = raw.getRelativePathFrom(song.folder);
+    clip.file = raw.getRelativePathFrom(song.folder).replaceCharacter('\\', '/');
     clip.beat = 3.1;
     clip.length = 15.13;
     clip.offset = .158;
@@ -408,7 +408,7 @@ void audioVariationReturnChecks(const File& scratch, const MemoryBlock& resultWa
     lyria::ExcerptLane virtualLane;
     check(lyria::prepareStagedFittedCompScene(song, *trial, audition, virtualLane).wasOk() && virtualLane.added &&
               audition.tracks.front().clips.front().takes.size() == 2 &&
-              audition.tracks.front().clips.front().takes.back().file == stagedWav.getRelativePathFrom(song.folder) &&
+              audition.tracks.front().clips.front().takes.back().file == stagedWav.getRelativePathFrom(song.folder).replaceCharacter('\\', '/') &&
               comp::selectRange(audition.tracks.front().clips.front(), virtualLane.laneId, 0., clip.length,
                                 ConductorMap(audition)).wasOk() && sessionSnapshotDigest(song) == unchanged &&
               lyria::prepareStagedFittedCompScene(song, *trial, song, virtualLane).failed() &&

@@ -271,7 +271,7 @@ void checkElasticRendering()
     need(loaded->find(s, c) != nullptr, "retained graph source snapshot");
     auto canonical = s;
     auto& emitted = canonical.tracks[0].clips[0];
-    emitted.file = before.file.getRelativePathFrom(s.folder);
+    emitted.file = before.file.getRelativePathFrom(s.folder).replaceCharacter('\\', '/');
     emitted.elastic = {};
     emitted.offset = 0;
     need(error(Graph(s, 96000).print(19000, 100000), Graph(canonical, 96000).print(19000, 100000)) < 2.e-6,

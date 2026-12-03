@@ -77,7 +77,7 @@ juce::Result LatencyReport::write(const Session &s, const juce::File &file) cons
         return juce::Result::fail("Choose a new JSON report path.");
     if (auto made = file.getParentDirectory().createDirectory(); made.failed())
         return made;
-    juce::TemporaryFile tmp(file);
+    studio::StagingFile tmp(file);
     if (!tmp.getFile().replaceWithText(juce::JSON::toString(toJson(s))) ||
         !publishNewFile(tmp.getFile(), file))
         return juce::Result::fail("Could not publish the delay report.");

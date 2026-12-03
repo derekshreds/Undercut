@@ -463,7 +463,7 @@ bool addDubstepDrums(Session &session)
     const auto final = session.folder.getChildFile(directory.dropLastCharacters(1));
     if (final.exists() || final.getParentDirectory().createDirectory().failed())
         return false;
-    auto staging = final.getSiblingFile(".umbra-drums-" + juce::Uuid().toString());
+    auto staging = freshChild(final.getParentDirectory(), ".umbra-drums-");
     if (staging.createDirectory().failed())
         return false;
     juce::ScopeGuard cleanup{[&]

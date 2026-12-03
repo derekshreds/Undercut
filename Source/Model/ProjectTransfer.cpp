@@ -37,6 +37,9 @@ bool copyMediaFile(const File& source, const File& destination)
     return source.copyFileTo(destination);
 }
 
+// The longest project-relative path staging can add on its own: a collected Meridian sample page.
+int samplerPageDepth() { return samplerFiles::pathFor(String::repeatedString("0", 64)).length(); }
+
 struct RecoveredTake
 {
     File record, rejection;
@@ -132,7 +135,10 @@ juce::Result pack(const Session& s, const std::vector<ProjectDevice>& devices, c
         projectMedia::Audit audit;
         if (auto r = projectMedia::scan(s,audit,cancel,progress); r.failed()) return r;
         // Serialize the in-memory project separately. A transfer must never overwrite the producer's last save.
-        auto stage = archive.getSiblingFile(".undercut-transfer-" + Uuid().toString());
+        auto stage = freshChild(archive.getParentDirectory(), ".undercut-transfer-");
+        const auto depth = stage.getFileName().length() + 1 + jmax(s.manifestName.length(), samplerPageDepth());
+        if (auto problem = pathLengthProblem(archive.getParentDirectory(), depth); problem.isNotEmpty())
+            return Result::fail(problem);
         if (auto r = stage.createDirectory(); r.failed()) return r;
         ScopeGuard cleanup{[&] { stage.deleteRecursively(); }};
         const auto snapshot = stage.getChildFile(s.manifestName);
@@ -236,6 +242,14 @@ juce::Result unpack(const File& archive, const File& newFolder, File& manifest,
 {
     try
     {
+        // The package unpacks into a hidden sibling of newFolder: ".pending-undercut-pack-" and up to 8 hex digits.
+        constexpr int unpackStagingName = 31;
+        int deepest = 0;
+        for (const auto& member : undercut::pack::inspect(native(archive)).members)
+            deepest = jmax(deepest, String::fromUTF8(member.name.c_str()).fromFirstOccurrenceOf("/", false, false).length());
+        const auto depth = jmax(unpackStagingName, newFolder.getFileName().length()) + 1 + deepest;
+        if (auto problem = pathLengthProblem(newFolder.getParentDirectory(), depth); problem.isNotEmpty())
+            return Result::fail(problem);
         const auto data = undercut::pack::extract(native(archive),native(newFolder),progressCallback(cancel,progress));
         manifest = newFolder.getChildFile(String::fromUTF8(data.manifest.c_str()));
         return Result::ok();
@@ -266,7 +280,12 @@ juce::Result copyProject(const Session& snapshot, const File& newFolder, File& m
 
         projectMedia::Audit audit;
         if (auto result = projectMedia::scan(snapshot, audit, cancel, progress); result.failed()) return result;
-        const auto stage = newFolder.getSiblingFile(".undercut-copy-" + Uuid().toString());
+        const auto stage = freshChild(newFolder.getParentDirectory(), ".undercut-copy-");
+        int deepest = jmax(snapshot.manifestName.length(), samplerPageDepth());
+        for (const auto& entry : audit.entries) deepest = jmax(deepest, entry.path.length());
+        const auto depth = jmax(stage.getFileName().length(), newFolder.getFileName().length()) + 1 + deepest;
+        if (auto problem = pathLengthProblem(newFolder.getParentDirectory(), depth); problem.isNotEmpty())
+            return Result::fail(problem);
         if (!fs::create_directory(native(stage))) return Result::fail("Could not prepare the project copy.");
         ScopeGuard cleanup{[&] { stage.deleteRecursively(); }};
         if (auto result = createLayout(stage); result.failed()) return result;

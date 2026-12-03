@@ -239,7 +239,7 @@ Result writeReport(const pm::Audit &a, const std::vector<ProjectDevice> &devices
     put(result, "devices", plugins);
     if (target.exists())
         return Result::fail("A report already exists at that path. Choose another name.");
-    TemporaryFile staged(target);
+    StagingFile staged(target);
     if (!staged.getFile().replaceWithText(JSON::toString(result, false)))
         return Result::fail("The media report could not be written.");
     if (job.stopped())

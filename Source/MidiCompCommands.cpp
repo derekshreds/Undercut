@@ -74,7 +74,7 @@ Result describe(const Session &s, int t, int ci, const File &dest)
     }
     report->setProperty("takes", var(takes));
     report->setProperty("ranges", var(ranges));
-    TemporaryFile temp(dest);
+    StagingFile temp(dest);
     if (!temp.getFile().replaceWithText(JSON::toString(var(report.get()), false, 16)) ||
         !publishNewFile(temp.getFile(), dest))
         return Result::fail("Could not publish the take report.");
@@ -214,7 +214,7 @@ int runMidiCompCommand(const StringArray &args)
                     return fail(r.getErrorMessage());
                 if (auto r = out.getParentDirectory().createDirectory(); r.failed())
                     return fail(r.getErrorMessage());
-                TemporaryFile temp(out);
+                StagingFile temp(out);
                 if (!temp.getFile().replaceWithText(guide.text, false, false, "\n") ||
                     !publishNewFile(temp.getFile(), out))
                     return fail("Could not publish the take guide.");

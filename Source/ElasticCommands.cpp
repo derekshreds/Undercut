@@ -52,7 +52,7 @@ int runElasticCommand(const juce::StringArray &args)
             return fail(r.getErrorMessage());
     if (auto r = out.getParentDirectory().createDirectory(); r.failed())
         return fail(r.getErrorMessage());
-    TemporaryFile temp(out);
+    StagingFile temp(out);
     if (describe)
     {
         Clip visible = c;

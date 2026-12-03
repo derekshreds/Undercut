@@ -49,7 +49,7 @@ Result prepareTake(const File &project, const File &file, AudioFormatManager &fo
     if (auto r = destination.createDirectory(); r.failed())
         return r;
     result.target = destination.getNonexistentChildFile(result.name, file.getFileExtension());
-    result.staged = std::make_shared<TemporaryFile>(result.target);
+    result.staged = std::make_shared<StagingFile>(result.target);
     if (!file.copyFileTo(result.staged->getFile()))
         return Result::fail("Could not copy " + file.getFileName());
     return Result::ok();

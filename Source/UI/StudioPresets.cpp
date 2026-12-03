@@ -116,7 +116,7 @@ void Studio::devicePresets()
                                            auto chosen = c.getResult().withFileExtension("vstpreset");
                                            auto target = chosen.getParentDirectory().getNonexistentChildFile(
                                                chosen.getFileNameWithoutExtension(), chosen.getFileExtension());
-                                           TemporaryFile tmp(target);
+                                           StagingFile tmp(target);
                                            if (!tmp.getFile().replaceWithData(data.getData(), data.getSize()) ||
                                                !publishNewFile(tmp.getFile(), target))
                                            {

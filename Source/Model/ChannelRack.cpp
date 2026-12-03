@@ -399,7 +399,7 @@ Result store(const File &project, const Preset &p, File &published)
     auto name = File::createLegalFileName(p.name).trim().substring(0, 92);
     // The prefix keeps user titles such as COM1 portable on Windows.
     auto file = folder.getNonexistentChildFile("Rack - " + name, ".undercutrack", true);
-    TemporaryFile temp(file);
+    StagingFile temp(file);
     auto data = JSON::toString(encode(p), false, 17);
     if (data.getNumBytesAsUTF8() > size_t(maxFileBytes))
         return Result::fail("The rack exceeds the supported preset size.");

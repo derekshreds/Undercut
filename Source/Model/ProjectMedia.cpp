@@ -19,6 +19,12 @@
 #include <filesystem>
 #include <map>
 #include <set>
+#if JUCE_WINDOWS
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 namespace studio::projectMedia
 {
@@ -1097,7 +1103,7 @@ Result writeIndexCopy(const Audit& audit, const File& destination, bool includeO
     if (destination.exists() || linked(destination)) return fail("Choose a new index-copy filename.");
     for (const auto& e : audit.entries) if (e.status == Status::unsafe && (includeOptional || !e.optional))
         return fail("Resolve the unsafe media entry before writing an index: " + e.path);
-    TemporaryFile temp(destination);
+    StagingFile temp(destination);
     if (!temp.getFile().replaceWithText(JSON::toString(encodeIndex(audit,includeOptional)),false,false,"\n") ||
         !publishNewFile(temp.getFile(),destination)) return fail("Could not publish the index copy.");
     return Result::ok();
@@ -1122,7 +1128,7 @@ Result writeIndex(const Session& s, const Audit& audit, const Cancel& cancel, co
     if (!lock.enter(300)) return fail("Another process is updating the media index.");
     ScopeGuard unlock{[&] { lock.exit(); }};
     if (auto r = guardIndex(audit); r.failed()) return r;
-    TemporaryFile temp(target);
+    StagingFile temp(target);
     if (!temp.getFile().replaceWithText(JSON::toString(encodeIndex(fresh)),false,false,"\n"))
         return fail("Could not stage the media index.");
     if (cancelled(cancel)) return stopped();
@@ -1220,7 +1226,7 @@ Result restoreExact(const Audit& audit, const std::vector<Match>& chosen, String
         if (progress) progress(m.path,I64(done.size()),I64(chosen.size()));
         if (auto r = target.getParentDirectory().createDirectory(); r.failed()) return r;
         if (auto r = resolve(audit.project,m.path,target); r.failed()) return r;
-        TemporaryFile stage(target);
+        StagingFile stage(target);
         if (auto r = copyChecked(m.file,stage.getFile(),cancel); r.failed()) return r;
         I64 size; String sha;
         if (auto r = digest(stage.getFile(),sha,size,cancel); r.failed()) return r;
@@ -1292,7 +1298,7 @@ Result recoverLegacy(const Session& source, const Entry& row, const File& candid
     const auto manifest = source.folder.getChildFile(edited.manifestName);
     if (auto r = target.getParentDirectory().createDirectory(); r.failed()) return r;
     if (auto r = resolve(source.folder,relative,target); r.failed()) return r;
-    TemporaryFile staged(target);
+    StagingFile staged(target);
     if (auto r = copyChecked(candidate,staged.getFile(),cancel); r.failed()) return r;
     I64 copiedSize, originalSize;
     String copiedHash, originalHash;
@@ -1300,7 +1306,7 @@ Result recoverLegacy(const Session& source, const Entry& row, const File& candid
     if (auto r = digest(candidate,originalHash,originalSize,cancel); r.failed()) return r;
     if (copiedHash != originalHash || copiedSize != originalSize || !mediaTypeOK(staged.getFile(),row.path))
         return fail("The selected file changed or cannot be decoded for this reference.");
-    TemporaryFile stagedManifest(manifest);
+    StagingFile stagedManifest(manifest);
     if (auto r = saveSessionSnapshot(edited,stagedManifest.getFile()); r.failed()) return r;
     File vacant;
     if (auto r = guardIndex(now); r.failed()) return r;

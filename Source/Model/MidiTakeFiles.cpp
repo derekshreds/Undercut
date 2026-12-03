@@ -40,7 +40,7 @@ juce::Result exportMidiTake(const Session &s, int track, int clip, const juce::S
     if (auto r = dest.getParentDirectory().createDirectory(); r.failed())
         return r;
     copy.bars = std::max(copy.bars, ConductorMap(copy).barsForEnd(start + found->length));
-    TemporaryFile pending(dest);
+    StagingFile pending(dest);
     if (auto r =
             exportMidi(copy, track, pending.getFile(), juce::Range<double>{start, start + found->length});
         r.failed())

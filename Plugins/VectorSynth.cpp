@@ -2388,11 +2388,11 @@ struct VectorSynth::Dsp
     }
     Voice &voiceOn(int channel, int note, float velocity, Voice *forced = nullptr, bool articulate = true)
     {
-        auto chosen = forced
-                          ? forced
-                          : std::find_if(voices.begin(), voices.end(), [](const Voice &v) { return v.note < 0; });
-        if (chosen == voices.end())
-            chosen = std::min_element(voices.begin(), voices.end(), [&](const Voice &a, const Voice &b) {
+        // Search over pointers: std::array iterators are only raw pointers in libc++ and libstdc++.
+        Voice *const first = voices.data(), *const last = first + voices.size();
+        Voice *chosen = forced ? forced : std::find_if(first, last, [](const Voice &v) { return v.note < 0; });
+        if (chosen == last)
+            chosen = std::min_element(first, last, [&](const Voice &a, const Voice &b) {
                 if (a.held != b.held)
                     return !a.held;
                 if (!a.held)

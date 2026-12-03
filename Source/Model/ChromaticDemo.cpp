@@ -70,7 +70,7 @@ Result writeKit(const File &file, const ConductorMap &clock)
                 out.addSample(1, first + i, fade * (body + .91f * rim + tick * (k % 4 ? 1.f : .63f)));
             }
         }
-    TemporaryFile staged(file);
+    StagingFile staged(file);
     std::unique_ptr<OutputStream> stream = staged.getFile().createOutputStream();
     auto w = WavAudioFormat().createWriterFor(
         stream, AudioFormatWriterOptions().withSampleRate(rate).withNumChannels(2).withBitsPerSample(24));
@@ -116,7 +116,7 @@ Result fieldSource(const File &file, const ConductorMap &clock, const Track &par
                     signal.addSample(1, first + i, at >= 16 && at < 32 ? -sample : sample);
             }
         }
-    TemporaryFile stage(file);
+    StagingFile stage(file);
     std::unique_ptr<OutputStream> out = stage.getFile().createOutputStream();
     auto writer = WavAudioFormat().createWriterFor(out, AudioFormatWriterOptions()
                                                             .withSampleRate(rate)

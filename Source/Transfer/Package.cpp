@@ -190,7 +190,8 @@ class Staging
         for (unsigned i = 0; i < 32; ++i)
         {
             std::ostringstream s;
-            s << ".pending-undercut-pack-" << std::hex << rng() << rng() << rng() << rng();
+            // Short, so the staged project's deepest files stay within Windows' 259-character path limit.
+            s << ".pending-undercut-pack-" << std::hex << rng();
             path = parent / fs::u8path(s.str());
             if (fs::create_directory(path))
                 return;

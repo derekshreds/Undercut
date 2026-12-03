@@ -1,4 +1,5 @@
 #include "Builtins.h"
+#include "PublishFile.h"
 #include "Session.h"
 #include <array>
 #include <cmath>
@@ -164,7 +165,7 @@ Result addAudio(Track &track, const File &project, int sound, std::initializer_l
                 hats(audio, phrase, random);
             else
                 bass(audio, phrase);
-            TemporaryFile temporary(file);
+            StagingFile temporary(file);
             std::unique_ptr<OutputStream> output = temporary.getFile().createOutputStream();
             const auto options =
                 AudioFormatWriterOptions().withSampleRate(rate).withNumChannels(2).withBitsPerSample(24);

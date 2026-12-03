@@ -173,7 +173,7 @@ Result sourceTape(const File &file)
                                    tape.getSample(ch, i) * float(std::min({1., (i - a) / 16., (b - i - 1) / 95.})));
             }
     }
-    TemporaryFile pending(file);
+    StagingFile pending(file);
     std::unique_ptr<OutputStream> out = pending.getFile().createOutputStream();
     if (!out)
         return Result::fail("Could not create the Pocket Dial sample.");

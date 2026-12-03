@@ -62,7 +62,7 @@ Result collectWave(const File& folder, const char* name, AudioBuffer<float> audi
     for (int ch = 0; ch < audio.getNumChannels(); ++ch)
         audio.applyGainRamp(ch, count - 288, 288, 1.f, 0.f);
     const auto destination = folder.getChildFile(String(name) + ".wav");
-    TemporaryFile pending(destination);
+    StagingFile pending(destination);
     std::unique_ptr<OutputStream> stream = pending.getFile().createOutputStream();
     auto writer = WavAudioFormat().createWriterFor(stream, AudioFormatWriterOptions().withSampleRate(rate)
         .withBitsPerSample(24).withNumChannels(audio.getNumChannels()));

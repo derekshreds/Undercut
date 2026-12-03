@@ -1,4 +1,5 @@
 #include "AudioCapture.h"
+#include "../Model/PublishFile.h"
 #include <juce_audio_formats/juce_audio_formats.h>
 #include <cmath>
 
@@ -60,7 +61,7 @@ Result writeCaptureReceipt(const File &wav, const AudioCapture &c, bool finished
     if (c.punch) info->setProperty("punch", true);
     if (!c.audioInput.automatic()) info->setProperty("audioInputChannels", encodeAudioInputRoute(c.audioInput));
     if (c.alignedFrames) info->setProperty("alignedFrames", int64(*c.alignedFrames));
-    TemporaryFile staged(captureReceipt(wav));
+    StagingFile staged(captureReceipt(wav));
     if (!staged.getFile().replaceWithText(JSON::toString(var(info.release()), false) + "\n") ||
         !staged.overwriteTargetFileWithTemporary())
         return Result::fail("Could not write the loop recording receipt beside " + wav.getFileName());

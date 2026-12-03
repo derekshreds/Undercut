@@ -82,7 +82,7 @@ juce::Result saveTrialReceipt(const juce::File &file, const Pair &pair, const Tr
                                              {"conversionHeadroomDB", choice.conversionHeadroomDb},
                                              {"deviceSampleRate", choice.outputRate},
                                              {"switchFadeMilliseconds", 12}})}});
-    TemporaryFile pending(file);
+    StagingFile pending(file);
     auto stream = pending.getFile().createOutputStream();
     if (!stream || !stream->setPosition(0) || stream->truncate().failed() ||
         !stream->writeText(JSON::toString(report), false, false, "\n"))

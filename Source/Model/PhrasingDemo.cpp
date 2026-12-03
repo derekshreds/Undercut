@@ -38,7 +38,7 @@ Result storeMidi(const File &target, const Session &s, const MidiTake &t)
     }
     event(MidiMessage::endOfTrack(), t.length);
     smf.addTrack(notes);
-    TemporaryFile pending(target);
+    StagingFile pending(target);
     {
         auto stream = pending.getFile().createOutputStream();
         if (!stream || !smf.writeTo(*stream, 1))
