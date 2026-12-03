@@ -1,0 +1,441 @@
+{
+  "format": "Undercut Session",
+  "artwork": "",
+  "version": 9,
+  "cycleMidiTakes": true,
+  "conductor": {
+    "numerator": 4,
+    "denominator": 4,
+    "tempos": [
+      {
+        "beat": 4.0,
+        "bpm": 110.0,
+        "rampToNext": true
+      },
+      {
+        "beat": 11.0,
+        "bpm": 126.0
+      },
+      {
+        "beat": 14.0,
+        "bpm": 116.0
+      }
+    ],
+    "meters": [
+      {
+        "bar": 2,
+        "numerator": 3,
+        "denominator": 4
+      },
+      {
+        "bar": 4,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ]
+  },
+  "name": "Night Relay",
+  "bpm": 110.0,
+  "bars": 5,
+  "measureMixdown": false,
+  "exportTailSeconds": 0.7,
+  "renderRate": 48000,
+  "renderBits": 24,
+  "songStart": 0.0,
+  "songEnd": 18.0,
+  "loopStart": 4.0,
+  "loopEnd": 11.0,
+  "snapGrid": 0.25,
+  "tripletGrid": false,
+  "loopEnabled": true,
+  "timeInSeconds": false,
+  "cycleAudioTakes": true,
+  "compensateRecording": true,
+  "extraRecordingOffset": 0,
+  "master": 0.850000023841858,
+  "tracks": [
+    {
+      "name": "Relay keys",
+      "id": "bcda92744b964d42aca07c9f9e0340c6",
+      "type": "midi",
+      "instrument": "vector",
+      "colour": "ffff936c",
+      "rowHeight": 0,
+      "waveformScale": 1.0,
+      "gain": 0.649999976158142,
+      "pan": 0.0,
+      "mute": false,
+      "solo": false,
+      "armed": true,
+      "clips": [
+        {
+          "id": "448d857dde0342aab2fe339dd16b898e",
+          "name": "Call sign",
+          "file": "",
+          "beat": 0.0,
+          "length": 3.75,
+          "offset": 0.0,
+          "notes": [
+            {
+              "pitch": 62,
+              "beat": 0.12,
+              "length": 0.72,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 69,
+              "beat": 0.95,
+              "length": 0.37,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 65,
+              "beat": 1.49,
+              "length": 0.78,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 72,
+              "beat": 2.76,
+              "length": 0.72,
+              "velocity": 0.75
+            }
+          ]
+        },
+        {
+          "id": "21e0d0b98f914a5eb9c71bdd82e3032f",
+          "name": "Relay takes",
+          "file": "",
+          "beat": 4.0,
+          "length": 7.0,
+          "offset": 0.0,
+          "notes": [
+            {
+              "pitch": 62,
+              "beat": 0.12,
+              "length": 0.67,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 69,
+              "beat": 1.88,
+              "length": 0.67,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 65,
+              "beat": 3.47,
+              "length": 0.34,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 72,
+              "beat": 5.0,
+              "length": 0.92,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 67,
+              "beat": 6.11,
+              "length": 0.57,
+              "velocity": 0.75
+            }
+          ]
+        },
+        {
+          "id": "565d6ba275214d00b033f95f1a08917b",
+          "name": "Last light",
+          "file": "",
+          "beat": 11.0,
+          "length": 7.0,
+          "offset": 0.0,
+          "notes": [
+            {
+              "pitch": 70,
+              "beat": 0.12,
+              "length": 1.2,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 67,
+              "beat": 1.55,
+              "length": 0.66,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 65,
+              "beat": 2.28,
+              "length": 0.8,
+              "velocity": 0.75
+            },
+            {
+              "pitch": 62,
+              "beat": 3.5,
+              "length": 2.45,
+              "velocity": 0.75
+            }
+          ]
+        }
+      ],
+      "inserts": [],
+      "postFx": [],
+      "instrumentPlugin": {
+        "identifier": "vector",
+        "state": "4220.VMjLgLGD...O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOVUzPT8jTP8DSYABbx81YxEVa8HRLh3COPEjTA0DHoQVOhDVavEDczE1XqIBH1EFa0UVOhLiKvHxK9vCTAIUPMARZj0iHg0FbDU1XgkmHfXWXrUWY8HhLz.iKvHxK9vCTAIUPMARZj0iHg0FbRUFakE1bkIBH1EFa0UVOhDCL03BLh7hO7.UPRETSfjFY8HRXsA2T0MGcgklah.hcgwVck0iH0PiKvHxK9vCTAIUPMARZj0iHgIGbGEFckIBH1EFa0UVOhbiLt.iHu3COPEjTA0DHoQVOhDlbvwTXzMFZh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HRXxAWSuQVYh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HRXxA2SiQWX1U1bh.hcgwVck0iHw3BLh7hO7.UPRETSfjFY8HRXxAmTgQWYh.hcgwVck0iHy3BLh7hO7.UPRETSfjFY8HRXxA2T2klamIBH1EFa0UVOhTCLt.iHu3COPEjTA0DHoQVOhLVcz8lYlIBH1EFa0UVOhDCNv3BLh7hO7.UPRETSfjFY8HBYkwVX4YTYkQlXgM1Zh.hcgwVck0iHy.iKvHxK9vCTAIUPMARZj0iHjUFagkWSogmHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhPVYrEVdTkVakIBH1EFa0UVOhHyM33BLh7hO7.UPRETSfjFY8HRYtYWPs8VctQmHfXWXrUWY8HxL43BLh7hO7.UPRETSfjFY8HhYowFckIWPzQWXislHfXWXrUWY8HhLt.iHu3COPEjTA0DHoQVOhXVZrQWYxQTYiEVdh.hcgwVck0iHwjSMt.iHu3COPEjTA0DHoQVOhXVZrQWYx0zajUlHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhXVZrQWYxIUYrUVXyUlHfXWXrUWY8HRNv3BLh7hO7.UPRETSfjFY8HhYowFckI2T0MGcgklah.hcgwVck0iHz3BLh7hO7.UPRETSfjFY8HxYrkFYk0zajUlHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhbFaoQVYTkVakIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHrEVdkIWPFkFazUlbBkGbgM2bh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HBagkWYxEDSkYWYrIBH1EFa0UVOhDCLv3BLh7hO7.UPRETSfjFY8HBagkWYxITPsAWPzQWXislHfXWXrUWY8HxM03BLh7hO7.UPRETSfjFY8HBagkWYxITPsAGQkMVX4IBH1EFa0UVOhPyLv3BLh7hO7.UPRETSfjFY8HBagkWYxITPsAmTkwVYgMWYh.hcgwVck0iH2.CLt.iHu3COPEjTA0DHoQVOhvVX4UlbBETavMUcyQWXo4lHfXWXrUWY8HhM03BLh7hO7.UPRETSfjFY8HBagkWYxIzP0Q2alYlHfXWXrUWY8HhL3TCLt.iHu3COPEjTA0DHoQVOhvVX4UlbBUja1ETauUmazIBH1EFa0UVOhDyLt.CLv.CLwjCL2LCM3XyLh7hO7.UPRETSfjFY8HBagkWYxIjQowFckIWPzQWXislHfXWXrUWY8HBNz3RN4jSN4HyL2.iMvTCM2HxK9vCTAIUPMARZj0iHrEVdkImPFkFazUlbBkGbgM2bh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HBagkWYxIjQowFckIGQkMVX4IBH1EFa0UVOhPSNv3BLh7hO7.UPRETSfjFY8HBagkWYxIjQowFckIWSuQVYh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HBagkWYxIjQowFckImTkwVYgMWYh.hcgwVck0iH1fCLt.CLv.iMw.yL0DSM1HiHu3COPEjTA0DHoQVOhvVX4UlbBYTZrQWYxMUcyQWXo4lHfXWXrUWY8HBMx3BLh7hO7.UPRETSfjFY8HBagkWYxIDSkYWYrIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHrEVdkImPRU1bu4VXtMVYh.hcgwVck0iHwfiKvHxK9vCTAIUPMARZj0iHrY1aFkFazUlbh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HBal8FToQ2XnIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHrY1aREFckIBH1EFa0UVOh.iKyPSN4jSN4jCMvLSN0LSM0HxK9vCTAIUPMARZj0iHrY1aSkmaiIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHs8lbvgVSogmHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhz1axAGZXIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHs8lbvgVVh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HhauQWYPIWZuIWZzkmHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOh71biEDQkQWctUlHfXWXrUWY8HRLy3BLh7hO7.UPRETSfjFY8HxayMVPEgGcxElHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOh71biEDSkYWYrIBH1EFa0UVOhbSNt.iHu3COPEjTA0DHoQVOh71biEzTnEFbkIBH1EFa0UVOhDiKvHxK9vCTAIUPMARZj0iHuM2XAQUctUlHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOh71biETUtk1bu4lHfXWXrUWY8HRLt.iHu3COPEjTA0DHoQVOh71biEzUoQFcnIBH1EFa0UVOhbCNt.iHu3COPEjTA0DHoQVOh71biIDQkQWctUlHfXWXrUWY8HxMt.iHu3COPEjTA0DHoQVOh71biITQ3QmbgIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHuM2XBwTY1UFah.hcgwVck0iH1TiKvHxK9vCTAIUPMARZj0iHuM2XBMEZgAWYh.hcgwVck0iHy3BLh7hO7.UPRETSfjFY8HxayMlPTUmakIBH1EFa0UVOhzRLx3BLh7hO7.UPRETSfjFY8HxayMlPU4VZy8lah.hcgwVck0iHw3BLh7hO7.UPRETSfjFY8HxayMlPWkFYzglHfXWXrUWY8HhMy3BLh7hO7.UPRETSfjFY8HxayM1PDUFc04VYh.hcgwVck0iHwTiKvHxK9vCTAIUPMARZj0iHuM2XCwTY1UFah.hcgwVck0iH1TiKvHxK9vCTAIUPMARZj0iHuM2XCMEZgAWYh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HxayM1PTUmakIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHuM2XCUkaoM2atIBH1EFa0UVOhLiKvHxK9vCTAIUPMARZj0iHuM2XCcUZjQGZh.hcgwVck0iH3fiKvHxK9vCTAIUPMARZj0iHuM2XDQTYzUmakIBH1EFa0UVOhbiKvHxK9vCTAIUPMARZj0iHuM2XDwTY1UFah.hcgwVck0iHyjiKvHxK9vCTAIUPMARZj0iHuM2XDMEZgAWYh.hcgwVck0iHy3BLh7hO7.UPRETSfjFY8HxayMFQTUmakIBH1EFa0UVOhDiLt.iHu3COPEjTA0DHoQVOh71biQTUtk1bu4lHfXWXrUWY8HhLt.iHu3COPEjTA0DHoQVOh71biQzUoQFcnIBH1EFa0UVOhbSMt.iHu3COPEjTA0DHoQVOh71bikFarEFcuImPg4FY2kFYzglHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOh7VczAWczIBH1EFa0UVOhzBMtjSN4jSN4TiLyDiMxfCMxHxK9vCTAIUPMARZj0iHxU1bu4VXtMVYh.hcgwVck0iHyjiKvHxK9vCTAIUPMARZj0iHx8VczUVLDUFbzglHfXWXrUWY8HRLtPSNvDSL1DSL4LCNzbiM1TVK1HxK9vCTAIUPMARZj0iHx8VczUVLS8VcxMVYh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HhbuUGckECUgI2YkQmHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhH2a0QWYxPTYvQGZh.hcgwVck0iHw3BM4.SLwXSLwjyL3PyM1XSYsXiHu3COPEjTA0DHoQVOhH2a0QWYxL0a0I2XkIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHx8VczUlLTElbmUFch.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HhbuUGckMCQkAGcnIBH1EFa0UVOhDiKzjCLwDiMwDSNyfCM2XiMk0hMh7hO7.UPRETSfjFY8HhbuUGckMyTuUmbiUlHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhH2a0QWYyPUXxcVYzIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHx8VczUFMDUFbzglHfXWXrUWY8HRLtPSNvDSL1DSL4LCNzbiM1TVK1HxK9vCTAIUPMARZj0iHx8VczUFMS8VcxMVYh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HhbuUGckQCUgI2YkQmHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhH2a0QWY0PTYvQGZh.hcgwVck0iHw3BM4.SLwXSLwjyL3PyM1XSYsXiHu3COPEjTA0DHoQVOhH2a0QWY0L0a0I2XkIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHx8VczUVMTElbmUFch.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HhbuUGckYCQkAGcnIBH1EFa0UVOhDiKzjCLwDiMwDSNyfCM2XiMk0hMh7hO7.UPRETSfjFY8HhbuUGckYyTuUmbiUlHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhH2a0QWY1PUXxcVYzIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHx8VczU1MDUFbzglHfXWXrUWY8HRLtPSNvDSL1DSL4LCNzbiM1TVK1HxK9vCTAIUPMARZj0iHx8VczU1MS8VcxMVYh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8HhbuUGckcCUgI2YkQmHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhH2a0QWY3PTYvQGZh.hcgwVck0iHw3BM4.SLwXSLwjyL3PyM1XSYsXiHu3COPEjTA0DHoQVOhH2a0QWY3L0a0I2XkIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iHx8VczUFNTElbmUFch.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8Hhcuk1XkwjYuIUXzUlHfXWXrUWY8HhLt.iHu3COPEjTA0DHoQVOhX2aoMVYLY1aSkmaiIBH1EFa0UVOh.iKvHxK9vCTAIUPMARZj0iH18VZiUFSl81UgYWYh.hcgwVck0iHv3BLh7hO7.UPRETSfjFY8Hhcuk1Xk0zajUlHfXWXrUWY8HBLt.iHu3COPEjTA0DHoQVOhbGZkUFaFkFazUlbh.hcgwVck0iH03BLv.CLv.CM2XCNybSL0fiHu3COPEjTA0DHoQVOhbGZkUFaPkFciglHfXWXrUWY8HxL03BLh7hO77hUEMDUOIETOwTV9..",
+        "bypass": false,
+        "instanceId": "651b1752192243b9a6ed0472677b7a6b"
+      },
+      "parameterLanes": [],
+      "automation": []
+    },
+    {
+      "name": "Night carrier",
+      "id": "596638607cbf404580f1b15487f90839",
+      "type": "midi",
+      "instrument": "synth",
+      "colour": "ff45debd",
+      "rowHeight": 0,
+      "waveformScale": 1.0,
+      "gain": 0.319999992847443,
+      "pan": -0.109999999403954,
+      "mute": false,
+      "solo": false,
+      "armed": false,
+      "clips": [
+        {
+          "id": "43028340d7d24e97af8d59b0b903df43",
+          "name": "Night pulse",
+          "file": "",
+          "beat": 0.0,
+          "length": 18.0,
+          "offset": 0.0,
+          "notes": [
+            {
+              "pitch": 38,
+              "beat": 0.0,
+              "length": 0.38,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 38,
+              "beat": 0.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 38,
+              "beat": 1.0,
+              "length": 0.22,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 38,
+              "beat": 1.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 38,
+              "beat": 2.0,
+              "length": 0.38,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 38,
+              "beat": 2.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 45,
+              "beat": 3.0,
+              "length": 0.22,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 38,
+              "beat": 3.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 43,
+              "beat": 4.0,
+              "length": 0.38,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 43,
+              "beat": 4.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 43,
+              "beat": 5.0,
+              "length": 0.22,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 43,
+              "beat": 5.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 43,
+              "beat": 6.0,
+              "length": 0.38,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 50,
+              "beat": 6.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 43,
+              "beat": 7.0,
+              "length": 0.22,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 43,
+              "beat": 7.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 41,
+              "beat": 8.0,
+              "length": 0.38,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 41,
+              "beat": 8.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 41,
+              "beat": 9.0,
+              "length": 0.22,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 41,
+              "beat": 9.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 48,
+              "beat": 10.0,
+              "length": 0.38,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 41,
+              "beat": 10.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 34,
+              "beat": 11.0,
+              "length": 0.22,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 34,
+              "beat": 11.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 34,
+              "beat": 12.0,
+              "length": 0.38,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 34,
+              "beat": 12.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 34,
+              "beat": 13.0,
+              "length": 0.22,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 41,
+              "beat": 13.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 38,
+              "beat": 14.0,
+              "length": 0.38,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 38,
+              "beat": 14.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 38,
+              "beat": 15.0,
+              "length": 0.22,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 38,
+              "beat": 15.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 38,
+              "beat": 16.0,
+              "length": 0.38,
+              "velocity": 0.699999988079071
+            },
+            {
+              "pitch": 38,
+              "beat": 16.5,
+              "length": 0.22,
+              "velocity": 0.439999997615814
+            },
+            {
+              "pitch": 45,
+              "beat": 17.0,
+              "length": 0.22,
+              "velocity": 0.699999988079071
+            }
+          ]
+        }
+      ],
+      "inserts": [],
+      "postFx": [],
+      "instrumentPlugin": {
+        "identifier": "",
+        "state": "",
+        "bypass": false,
+        "instanceId": "eff62b4d7a8d4f0fb6d7bbcacbbdb3ec"
+      },
+      "parameterLanes": [],
+      "automation": []
+    }
+  ],
+  "masterInserts": [],
+  "masterPostFx": [],
+  "masterParameterLanes": []
+}

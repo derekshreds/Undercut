@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project(TideRenderTool LANGUAGES CXX)
+
+add_executable(TideRender ../../../Source/Tools/TideRender.cpp)
+target_compile_features(TideRender PRIVATE cxx_std_17)
+set_target_properties(TideRender PROPERTIES OUTPUT_NAME "Tide Render")
+if(MSVC)
+    target_compile_options(TideRender PRIVATE /utf-8)
+endif()
+if(MINGW)
+    target_link_options(TideRender PRIVATE -municode -static)
+endif()
+install(TARGETS TideRender RUNTIME DESTINATION .)

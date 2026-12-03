@@ -1,0 +1,23 @@
+/build/
+/out/
+.DS_Store
+.vs/
+
+# Editor and Python caches
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+CMakeUserPresets.json
+
+# Outputs from the release-check and benchmark scripts
+/validation/
+/frequency-kernel-build/
+/frequency-input.f32
+/frequency-result.f32
+
+# Release signing secrets: never commit these
+.env.mac.local
+signing/
+*.pfx
+*.p12

@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.22)
+project(UndercutMidiCycle VERSION 1.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+get_filename_component(studio_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+add_subdirectory("${studio_root}" studio EXCLUDE_FROM_ALL)
+juce_add_console_app(NightRelay PRODUCT_NAME NightRelay)
+target_sources(NightRelay PRIVATE NightRelay.cpp "${studio_root}/Tests/RangeChecks.cpp")
+foreach(unit Comp Conductor ConductorClock Elastic Freeze FreezeHistory Groove MidiComp MidiConductor MidiCycle MidiExpression MidiFiles Session)
+    target_sources(NightRelay PRIVATE "${studio_root}/Source/Model/${unit}.cpp")
+endforeach()
+foreach(unit AudioCapture ElasticAudio Engine FreezeRender LatencyReport LoudnessMeter PresetInterchange
+             ReferenceAudition ReferenceReceipt Render RenderAnalysis ResamplingKernel)
+    target_sources(NightRelay PRIVATE "${studio_root}/Source/Engine/${unit}.cpp")
+endforeach()
+target_include_directories(NightRelay PRIVATE "${studio_root}" "${studio_root}/Plugins")
+target_compile_definitions(NightRelay PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0
+    JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_APPLICATION_NAME_STRING="UndercutMidiCycleAudit")
+target_link_libraries(NightRelay PRIVATE StudioBuiltins UndercutClipStretch juce::juce_audio_utils
+    juce::juce_cryptography juce::juce_recommended_config_flags)

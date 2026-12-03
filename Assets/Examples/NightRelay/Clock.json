@@ -1,0 +1,54 @@
+{
+  "format": "Undercut MIDI cycle",
+  "version": 1,
+  "id": "ad4ba1ef414548119765ec60fb5bcde5",
+  "trackId": "bcda92744b964d42aca07c9f9e0340c6",
+  "midi": "Night Relay - original performance.mid",
+  "sampleRate": 48000.0,
+  "startFrame": 159170,
+  "loopInFrame": 104727,
+  "loopOutFrame": 275837,
+  "startBeat": 6.124987908709618,
+  "loopStartBeat": 4.0,
+  "loopEndBeat": 11.0,
+  "bpm": 110.0,
+  "bars": 5,
+  "conductor": {
+    "numerator": 4,
+    "denominator": 4,
+    "tempos": [
+      {
+        "beat": 4.0,
+        "bpm": 110.0,
+        "rampToNext": true
+      },
+      {
+        "beat": 11.0,
+        "bpm": 126.0
+      },
+      {
+        "beat": 14.0,
+        "bpm": 116.0
+      }
+    ],
+    "meters": [
+      {
+        "bar": 2,
+        "numerator": 3,
+        "denominator": 4
+      },
+      {
+        "bar": 4,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ]
+  },
+  "finished": true,
+  "recovered": false,
+  "frames": 517888,
+  "events": 98,
+  "warning": "",
+  "midiSha256": "6b3fca833760f26f11280da728ec5580292e7b110684087da388df6bbd747dd8",
+  "journalSha256": "070cc6746f24b49f2ca8979d9639023dfdd88490e135ad84c2a5727fc8f41ef2"
+}

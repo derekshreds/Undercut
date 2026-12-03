@@ -1,0 +1,3 @@
+PFFFT 1.3.0
+https://github.com/marton78/pffft/tree/179a48d486cbee8ec5416e5c163ad575c2efe1f1
+Commit 179a48d486cbee8ec5416e5c163ad575c2efe1f1. The float C implementation, its SIMD headers and license are retained from the upstream distribution.

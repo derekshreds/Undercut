@@ -1,0 +1,4 @@
+add_library(UndercutFrequencyFFT STATIC src/pffft.c src/pffft_common.c)
+set_target_properties(UndercutFrequencyFFT PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(UndercutFrequencyFFT PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_definitions(UndercutFrequencyFFT PUBLIC PFFFT_STATIC_DEFINE)
